@@ -3,28 +3,30 @@
 
   const STATS_KEY = 'cinetimeline_stats_v1';
   const DAILY_TOTAL = 10;
+  const TMDB_API_KEY = '1114624ba1ff059194414aa9b0dcf9dd';
+  const TMDB_IMG = 'https://image.tmdb.org/t/p/w342';
 
   const FALLBACK_CATALOG = [
-    { title: 'The Godfather', year: 1972, medium: 'movie', genre: 'Crime', emoji: '🌹' },
-    { title: 'Star Wars: The Empire Strikes Back', year: 1980, medium: 'movie', genre: 'Sci-Fi', emoji: '🚀' },
-    { title: 'My Neighbor Totoro', year: 1988, medium: 'anime', genre: 'Fantasy', emoji: '🍃' },
-    { title: 'Pulp Fiction', year: 1994, medium: 'movie', genre: 'Crime', emoji: '🎬' },
-    { title: 'Neon Genesis Evangelion', year: 1995, medium: 'anime', genre: 'Mecha', emoji: '🤖' },
-    { title: 'The Sopranos', year: 1999, medium: 'tv', genre: 'Mafia Drama', emoji: '🦆' },
-    { title: 'The Matrix', year: 1999, medium: 'movie', genre: 'Sci-Fi', emoji: '💊' },
-    { title: 'Spirited Away', year: 2001, medium: 'anime', genre: 'Fantasy', emoji: '🐉' },
-    { title: 'Death Note', year: 2006, medium: 'anime', genre: 'Psychological', emoji: '📓' },
-    { title: 'The Dark Knight', year: 2008, medium: 'movie', genre: 'Action', emoji: '🦇' },
-    { title: 'Breaking Bad', year: 2008, medium: 'tv', genre: 'Crime Drama', emoji: '🧪' },
-    { title: 'Inception', year: 2010, medium: 'movie', genre: 'Sci-Fi', emoji: '🌀' },
-    { title: 'Attack on Titan', year: 2013, medium: 'anime', genre: 'Dark Fantasy', emoji: '🧱' },
-    { title: 'Interstellar', year: 2014, medium: 'movie', genre: 'Sci-Fi', emoji: '🪐' },
-    { title: 'Dark', year: 2017, medium: 'tv', genre: 'German Sci-Fi', emoji: '⏳' },
-    { title: 'Parasite', year: 2019, medium: 'movie', genre: 'Thriller', emoji: '🍑' },
-    { title: 'Succession', year: 2018, medium: 'tv', genre: 'Drama', emoji: '🚁' },
-    { title: 'Jujutsu Kaisen', year: 2020, medium: 'anime', genre: 'Supernatural', emoji: '🔥' },
-    { title: 'RRR', year: 2022, medium: 'movie', genre: 'Action Epic', emoji: '⚔️' },
-    { title: 'Oppenheimer', year: 2023, medium: 'movie', genre: 'Biography', emoji: '💥' }
+    { id: 'movie:the godfather', title: 'The Godfather', year: 1972, medium: 'movie', genre: 'Crime', emoji: '🌹' },
+    { id: 'movie:empire strikes back', title: 'Star Wars: The Empire Strikes Back', year: 1980, medium: 'movie', genre: 'Sci-Fi', emoji: '🚀' },
+    { id: 'anime:my neighbor totoro', title: 'My Neighbor Totoro', year: 1988, medium: 'anime', genre: 'Fantasy', emoji: '🍃' },
+    { id: 'movie:pulp fiction', title: 'Pulp Fiction', year: 1994, medium: 'movie', genre: 'Crime', emoji: '🎬' },
+    { id: 'anime:evangelion', title: 'Neon Genesis Evangelion', year: 1995, medium: 'anime', genre: 'Mecha', emoji: '🤖' },
+    { id: 'tv:the sopranos', title: 'The Sopranos', year: 1999, medium: 'tv', genre: 'Mafia Drama', emoji: '🦆' },
+    { id: 'movie:the matrix', title: 'The Matrix', year: 1999, medium: 'movie', genre: 'Sci-Fi', emoji: '💊' },
+    { id: 'anime:spirited away', title: 'Spirited Away', year: 2001, medium: 'anime', genre: 'Fantasy', emoji: '🐉' },
+    { id: 'anime:death note', title: 'Death Note', year: 2006, medium: 'anime', genre: 'Psychological', emoji: '📓' },
+    { id: 'movie:the dark knight', title: 'The Dark Knight', year: 2008, medium: 'movie', genre: 'Action', emoji: '🦇' },
+    { id: 'tv:breaking bad', title: 'Breaking Bad', year: 2008, medium: 'tv', genre: 'Crime Drama', emoji: '🧪' },
+    { id: 'movie:inception', title: 'Inception', year: 2010, medium: 'movie', genre: 'Sci-Fi', emoji: '🌀' },
+    { id: 'anime:attack on titan', title: 'Attack on Titan', year: 2013, medium: 'anime', genre: 'Dark Fantasy', emoji: '🧱' },
+    { id: 'movie:interstellar', title: 'Interstellar', year: 2014, medium: 'movie', genre: 'Sci-Fi', emoji: '🪐' },
+    { id: 'tv:dark', title: 'Dark', year: 2017, medium: 'tv', genre: 'German Sci-Fi', emoji: '⏳' },
+    { id: 'tv:succession', title: 'Succession', year: 2018, medium: 'tv', genre: 'Drama', emoji: '🚁' },
+    { id: 'movie:parasite', title: 'Parasite', year: 2019, medium: 'movie', genre: 'Thriller', emoji: '🍑' },
+    { id: 'anime:jujutsu kaisen', title: 'Jujutsu Kaisen', year: 2020, medium: 'anime', genre: 'Supernatural', emoji: '🔥' },
+    { id: 'movie:rrr', title: 'RRR', year: 2022, medium: 'movie', genre: 'Action Epic', emoji: '⚔️' },
+    { id: 'movie:oppenheimer', title: 'Oppenheimer', year: 2023, medium: 'movie', genre: 'Biography', emoji: '💥' }
   ];
 
   // DOM
@@ -41,14 +43,14 @@
   const summarySub = document.getElementById('summary-sub');
   const summaryEmojis = document.getElementById('summary-emojis');
   const timelineCount = document.getElementById('timeline-count');
-  const timelineViewport = document.getElementById('timeline-viewport');
   const timelineTrack = document.getElementById('timeline-track');
   const newRunBtn = document.getElementById('new-run-btn');
   const playAgainBtn = document.getElementById('play-again-btn');
   const shareBtn = document.getElementById('share-btn');
 
-  // State
-  let catalog = [];
+  // State — start pre-seeded with FALLBACK_CATALOG so UI never crashes before async load
+  let catalog = [...FALLBACK_CATALOG];
+  const posterCache = new Map();
   let category = 'all';
   let mode = 'endless';
   let deck = [];
@@ -82,6 +84,53 @@
     }
   }
 
+  async function fetchPoster(item) {
+    if (!item || !item.id) return null;
+    if (posterCache.has(item.id)) return posterCache.get(item.id);
+    posterCache.set(item.id, null);
+
+    try {
+      const endpoint = item.medium === 'movie' ? 'movie' : 'tv';
+      const yrParam = item.medium === 'movie' ? `&year=${item.year}` : `&first_air_date_year=${item.year}`;
+      let res = await fetch(
+        `https://api.themoviedb.org/3/search/${endpoint}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(item.title)}${yrParam}`
+      );
+      let data = res.ok ? await res.json() : null;
+      let hit = data && data.results && data.results.find((r) => r.poster_path);
+
+      if (!hit) {
+        res = await fetch(
+          `https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(item.title)}`
+        );
+        data = res.ok ? await res.json() : null;
+        hit = data && data.results && data.results.find((r) => r.poster_path);
+      }
+
+      if (hit && hit.poster_path) {
+        const url = `${TMDB_IMG}${hit.poster_path}`;
+        posterCache.set(item.id, url);
+        return url;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function hydratePoster(imgEl, item) {
+    if (!imgEl || !item) return;
+    const cached = posterCache.get(item.id);
+    if (cached) {
+      imgEl.src = cached;
+      imgEl.onload = () => imgEl.classList.add('is-loaded');
+      if (imgEl.complete) imgEl.classList.add('is-loaded');
+      return;
+    }
+    fetchPoster(item).then((url) => {
+      if (!url || !imgEl.isConnected) return;
+      imgEl.src = url;
+      imgEl.onload = () => imgEl.classList.add('is-loaded');
+    });
+  }
+
   function parseEntries(rawList, medium) {
     if (!Array.isArray(rawList)) return [];
     const seen = new Set();
@@ -96,11 +145,11 @@
       if (seen.has(key)) continue;
       seen.add(key);
 
-      // Strip the release year from genre/subtitle so we never spoil the answer
-      const cleanGenre = String(tag)
-        .replace(/\b(19\d\d|20\d\d)\b/g, '')
-        .replace(/^[\s·•-]+|[\s·•-]+$/g, '')
-        .trim() || (medium === 'anime' ? 'Anime Series' : medium === 'tv' ? 'TV Series' : 'Feature Film');
+      const cleanGenre =
+        String(tag)
+          .replace(/\b(19\d\d|20\d\d)\b/g, '')
+          .replace(/^[\s·•-]+|[\s·•-]+$/g, '')
+          .trim() || (medium === 'anime' ? 'Anime Series' : medium === 'tv' ? 'TV Series' : 'Feature Film');
 
       out.push({
         id: key,
@@ -134,10 +183,11 @@
       })
     );
     const merged = results.flat();
-    catalog = merged.length >= 20 ? merged : FALLBACK_CATALOG;
+    if (merged.length >= 20) {
+      catalog = merged;
+    }
   }
 
-  // Deterministic PRNG for Daily 10
   function mulberry32(seed) {
     let a = seed >>> 0;
     return function () {
@@ -184,13 +234,21 @@
     return reg.charAt(0).toUpperCase() + reg.slice(1);
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function showFeedback(text, isOk) {
     window.clearTimeout(feedbackTimer);
     feedbackEl.textContent = text;
     feedbackEl.className = `feedback is-visible ${isOk ? 'is-ok' : 'is-bad'}`;
     feedbackTimer = window.setTimeout(() => {
       feedbackEl.classList.remove('is-visible');
-    }, 2400);
+    }, 2600);
   }
 
   function renderLives() {
@@ -219,29 +277,44 @@
     const reg = regionLabel(currentCard.region);
     const metaText = reg ? `${currentCard.genre} · ${reg}` : currentCard.genre;
     activeCardSlot.innerHTML = `
-      <article class="active-card" key="${currentCard.id}">
-        <div class="card-top">
-          <span class="medium-badge medium-${currentCard.medium}">${mediumLabel(currentCard.medium)}</span>
-          <span class="year-mystery">????</span>
+      <article class="active-card" draggable="true">
+        <div class="poster-box">
+          <span class="poster-fallback" aria-hidden="true">${currentCard.emoji}</span>
+          <img alt="" decoding="async" />
         </div>
-        <h2 class="active-card-title">${escapeHtml(currentCard.title)}</h2>
-        <div class="active-card-meta">
-          <span class="active-card-emoji" aria-hidden="true">${currentCard.emoji}</span>
-          <span>${escapeHtml(metaText)}</span>
+        <div class="active-card-info">
+          <div class="card-top">
+            <span class="medium-badge medium-${currentCard.medium}">${mediumLabel(currentCard.medium)}</span>
+            <span class="year-mystery">????</span>
+          </div>
+          <h2 class="active-card-title">${escapeHtml(currentCard.title)}</h2>
+          <div class="active-card-meta">${escapeHtml(metaText)}</div>
+          <div class="drag-hint">Click any + slot below or drag this card onto the timeline</div>
         </div>
       </article>
     `;
-  }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    const cardEl = activeCardSlot.querySelector('.active-card');
+    const imgEl = activeCardSlot.querySelector('.poster-box img');
+    hydratePoster(imgEl, currentCard);
+
+    if (cardEl) {
+      cardEl.addEventListener('dragstart', (e) => {
+        cardEl.classList.add('is-dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', currentCard.id);
+        }
+      });
+      cardEl.addEventListener('dragend', () => {
+        cardEl.classList.remove('is-dragging');
+        timelineTrack.querySelectorAll('.drop-slot.is-dragover').forEach((s) => s.classList.remove('is-dragover'));
+      });
+    }
   }
 
   function slotRangeLabel(index) {
+    if (!placed.length) return 'Place Here';
     if (index === 0) return `Before ${placed[0].year}`;
     if (index === placed.length) return `After ${placed[placed.length - 1].year}`;
     const prevY = placed[index - 1].year;
@@ -256,17 +329,35 @@
 
     for (let i = 0; i <= placed.length; i++) {
       if (!isFinished) {
+        const slotIdx = i;
         const slotBtn = document.createElement('button');
         slotBtn.type = 'button';
         slotBtn.className = 'drop-slot';
-        slotBtn.dataset.slotIndex = String(i);
+        slotBtn.dataset.slotIndex = String(slotIdx);
         slotBtn.disabled = locked;
-        slotBtn.setAttribute('aria-label', `Place ${slotRangeLabel(i)}`);
+        slotBtn.setAttribute('aria-label', `Place ${slotRangeLabel(slotIdx)}`);
         slotBtn.innerHTML = `
           <span class="drop-plus" aria-hidden="true">+</span>
-          <span class="drop-range">${slotRangeLabel(i)}</span>
+          <span class="drop-cta">Place Here</span>
+          <span class="drop-range">${slotRangeLabel(slotIdx)}</span>
         `;
-        slotBtn.addEventListener('click', () => handlePlacement(i));
+        slotBtn.addEventListener('click', () => handlePlacement(slotIdx));
+
+        // Drag-and-drop listeners
+        slotBtn.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          slotBtn.classList.add('is-dragover');
+        });
+        slotBtn.addEventListener('dragleave', () => {
+          slotBtn.classList.remove('is-dragover');
+        });
+        slotBtn.addEventListener('drop', (e) => {
+          e.preventDefault();
+          slotBtn.classList.remove('is-dragover');
+          handlePlacement(slotIdx);
+        });
+
         timelineTrack.appendChild(slotBtn);
       }
 
@@ -279,7 +370,11 @@
           card.classList.add(highlightState === 'ok' ? 'is-new-ok' : 'is-new-bad');
         }
         card.innerHTML = `
-          <div class="placed-year">${item.year}</div>
+          <div class="placed-poster">
+            <span class="poster-fallback" aria-hidden="true">${item.emoji}</span>
+            <img alt="" decoding="async" />
+            <span class="placed-year-badge">${item.year}</span>
+          </div>
           <div class="placed-body">
             <div class="placed-title">${escapeHtml(item.title)}</div>
             <div class="placed-sub">
@@ -289,6 +384,7 @@
           </div>
         `;
         timelineTrack.appendChild(card);
+        hydratePoster(card.querySelector('.placed-poster img'), item);
 
         if (highlightId && item.id === highlightId) {
           requestAnimationFrame(() => {
@@ -318,7 +414,6 @@
       saveBest();
       showFeedback(`Spot on! ${placedCard.title} (${placedCard.year}) · +${pts}`, true);
     } else {
-      // Insert in true chronological slot so the timeline stays valid
       let trueIdx = placed.findIndex((p) => p.year > placedCard.year);
       if (trueIdx === -1) trueIdx = placed.length;
       placed.splice(trueIdx, 0, placedCard);
@@ -342,10 +437,10 @@
     }
 
     currentCard = deck.shift();
+    locked = false;
     renderStats();
     renderActiveCard();
     renderTimeline(placedCard.id, isCorrect ? 'ok' : 'bad');
-    locked = false;
   }
 
   function showSummary() {
@@ -366,7 +461,10 @@
   }
 
   function startRun() {
-    const pool = category === 'all' ? catalog : catalog.filter((c) => c.medium === category);
+    const filtered = category === 'all' ? catalog : catalog.filter((c) => c.medium === category);
+    const pool = filtered.length >= 2 ? filtered : catalog;
+    if (pool.length < 2) return;
+
     const rng =
       mode === 'daily'
         ? mulberry32(hashString(`cinetimeline:${getTodayKey()}:${category}`))
@@ -436,8 +534,12 @@
   async function init() {
     loadBest();
     bindControls();
-    await loadCatalog();
     startRun();
+    await loadCatalog();
+    // Upgrade silently to the full 1,400+ catalog if user hasn't started placing yet
+    if (historyMarks.length === 0) {
+      startRun();
+    }
   }
 
   init();

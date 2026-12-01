@@ -1,6 +1,7 @@
 /* ==========================================================================
-   GuessASAP — AllAboutCine Edition (Movies, TV Series, Actors, Directors & Anime)
-   Filters loaded packs strictly to screen personalities across 5 pure sections
+   GuessASAP — AllAboutCine Edition
+   Includes ALL screen/cinema/film-music icons from the original GuessASAP
+   repo + 26 curated directors/TV/anime creators + 76 Movies, TV & Anime!
    ========================================================================== */
 
 (function () {
@@ -12,7 +13,11 @@
     'Prashanth Neel',
     'Ramesh Aravind',
     'Ambareesh',
-    'Ravichandran'
+    'Ravichandran',
+    'Ennio Morricone',
+    'Ilaiyaraaja',
+    'Hamsalekha',
+    'Arjun Janya'
   ]);
 
   const EXCLUDED_NAMES = new Set([
@@ -21,34 +26,16 @@
     'Eric Cantona'
   ]);
 
-  const TV_ANIME_NAMES = new Set([
-    'Hayao Miyazaki',
-    'Pedro Pascal',
-    'Zendaya',
-    'Cillian Murphy',
-    'Millie Bobby Brown',
-    'Jenna Ortega',
-    'Benedict Cumberbatch',
-    'Henry Cavill',
-    'Bella Ramsey',
-    'Sadie Sink',
-    'Sydney Sweeney',
-    'Jeremy Allen White',
-    'Ayo Edebiri',
-    'Jennifer Aniston',
-    'Bryan Cranston',
-    'Vince Gilligan',
-    'Bob Odenkirk',
-    'Peter Dinklage',
-    'Steve Carell',
-    'Makoto Shinkai',
-    'Satoshi Kon',
-    'Hideaki Anno',
-    'Eiichiro Oda',
-    'Akira Toriyama',
-    'Hajime Isayama',
-    'Shinichirō Watanabe',
-    'Mamoru Hosoda'
+  // Iconic film composers & cinema legends from the original repo
+  const FILM_COMPOSER_OR_ICON_NAMES = new Set([
+    'A. R. Rahman',
+    'Hans Zimmer',
+    'Ennio Morricone',
+    'John Williams',
+    'Ilaiyaraaja',
+    'Hamsalekha',
+    'Arjun Janya',
+    'Walt Disney'
   ]);
 
   const DIRECTOR_NAMES = new Set([
@@ -78,29 +65,69 @@
     'Shankar Nag',
     'Puttanna Kanagal',
     'Raj B. Shetty',
-    'Charlie Chaplin'
+    'Charlie Chaplin',
+    'Walt Disney',
+    'Arjun Janya'
+  ]);
+
+  const ANIME_PERSON_NAMES = new Set([
+    'Hayao Miyazaki',
+    'Makoto Shinkai',
+    'Satoshi Kon',
+    'Hideaki Anno',
+    'Eiichiro Oda',
+    'Akira Toriyama',
+    'Hajime Isayama',
+    'Shinichirō Watanabe',
+    'Mamoru Hosoda'
+  ]);
+
+  const TV_PERSON_NAMES = new Set([
+    'Bryan Cranston',
+    'Vince Gilligan',
+    'Bob Odenkirk',
+    'Peter Dinklage',
+    'Steve Carell',
+    'Pedro Pascal',
+    'Zendaya',
+    'Cillian Murphy',
+    'Millie Bobby Brown',
+    'Jenna Ortega',
+    'Benedict Cumberbatch',
+    'Henry Cavill',
+    'Bella Ramsey',
+    'Sadie Sink',
+    'Sydney Sweeney',
+    'Jeremy Allen White',
+    'Ayo Edebiri',
+    'Jennifer Aniston'
   ]);
 
   const VALID_SECTIONS = new Set([
+    'Movies',
+    'TV Series',
+    'Anime',
     'Actors',
     'Directors',
     'Indian Cinema',
-    'Kannada Cinema',
-    'TV & Anime'
+    'Kannada Cinema'
   ]);
 
   const rawPeople = window.GUESSASAP_PEOPLE || [];
-  const seenNames = new Set();
+  const seenKeys = new Set();
+  const normalized = [];
 
-  const normalizedPeople = [];
   for (const p of rawPeople) {
     if (!p || !p.name || EXCLUDED_NAMES.has(p.name)) continue;
-    const key = p.name.trim().toLowerCase();
-    if (seenNames.has(key)) continue;
+    const key = `${p.kind === 'title' ? 'title' : 'person'}:${p.name.trim().toLowerCase()}`;
+    if (seenKeys.has(key)) continue;
 
     const origCats = Array.isArray(p.categories) ? p.categories : [p.category];
-    const isAlreadyPure = origCats.some((c) => VALID_SECTIONS.has(c));
-    if (!isAlreadyPure) continue;
+    const isTitle = p.kind === 'title';
+    const isFilmComposer = FILM_COMPOSER_OR_ICON_NAMES.has(p.name);
+    const hasCinemaTag = origCats.some((c) => VALID_SECTIONS.has(c) || c === 'TV & Anime');
+
+    if (!isTitle && !hasCinemaTag && !isFilmComposer) continue;
 
     const mapped = new Set();
     const prof = (p.clues && p.clues[3]) || '';
@@ -111,26 +138,25 @@
       if (c === 'Kannada') mapped.add('Kannada Cinema');
     }
 
-    if (DIRECTOR_NAMES.has(p.name) || /\b(film director|filmmaker|showrunner|anime director)\b/i.test(prof)) {
-      mapped.add('Directors');
-    }
-
-    if (TV_ANIME_NAMES.has(p.name) || /\b(anime|manga|showrunner|television)\b/i.test(prof)) {
-      mapped.add('TV & Anime');
-    }
-
-    // Pure directors who aren't primarily actors don't need to clutter Actors unless they act
-    if (
-      mapped.has('Directors') &&
-      !/\b(actor|actress)\b/i.test(prof)
-    ) {
-      mapped.delete('Actors');
+    if (!isTitle) {
+      if (DIRECTOR_NAMES.has(p.name) || /\b(film director|filmmaker|showrunner|anime director)\b/i.test(prof)) {
+        mapped.add('Directors');
+      }
+      if (ANIME_PERSON_NAMES.has(p.name)) {
+        mapped.add('Anime');
+      }
+      if (TV_PERSON_NAMES.has(p.name)) {
+        mapped.add('TV Series');
+      }
+      if (isFilmComposer) {
+        mapped.add('Movies');
+      }
     }
 
     const categories = [...mapped];
     if (categories.length === 0) continue;
 
-    seenNames.add(key);
+    seenKeys.add(key);
     const difficulty =
       p.difficulty === 'easy' || p.difficulty === 'hard'
         ? p.difficulty
@@ -138,7 +164,7 @@
         ? 'hard'
         : 'easy';
 
-    normalizedPeople.push({
+    normalized.push({
       ...p,
       category: categories[0],
       categories,
@@ -162,11 +188,13 @@
 
     CATEGORIES: [
       { id: 'all', label: 'All' },
+      { id: 'Movies', label: 'Movies' },
+      { id: 'TV Series', label: 'TV Series' },
+      { id: 'Anime', label: 'Anime' },
       { id: 'Actors', label: 'Actors' },
       { id: 'Directors', label: 'Directors' },
       { id: 'Indian Cinema', label: 'Indian Cinema' },
-      { id: 'Kannada Cinema', label: 'Kannada Cinema' },
-      { id: 'TV & Anime', label: 'TV & Anime' }
+      { id: 'Kannada Cinema', label: 'Kannada Cinema' }
     ],
 
     DIFFICULTIES: [
@@ -175,6 +203,6 @@
       { id: 'hard', label: 'Hard', hint: 'Cinephile deep cuts' }
     ],
 
-    PEOPLE: normalizedPeople
+    PEOPLE: normalized
   };
 })();

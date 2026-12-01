@@ -56,8 +56,8 @@
       id: 'guessasap',
       name: 'GuessASAP',
       src: './games/guessasap/index.html',
-      description: '10 progressive clues across 50 seconds for screen icons.',
-      tags: 'Actors · Directors · TV & Anime',
+      description: '10 progressive clues across 50 seconds for movies, shows & icons.',
+      tags: 'Movies · TV · Anime · Actors · Directors',
       shortcut: '4',
       section: 'featured',
       icon: `
@@ -316,7 +316,7 @@
     iframe.dataset.gameId = game.id;
     iframe.title = `${game.name} — AllAboutCine`;
     iframe.src = game.src;
-    iframe.allow = 'clipboard-write; clipboard-read; web-share; autoplay; fullscreen';
+    iframe.allow = 'clipboard-write; clipboard-read; autoplay; fullscreen';
 
     iframe.addEventListener('load', () => {
       loadedGames.add(game.id);
@@ -330,6 +330,17 @@
     return iframe;
   }
 
+  function armLoaderFallback(gameId, delayMs = 1800) {
+    window.clearTimeout(loaderFallbackTimer);
+    loaderFallbackTimer = window.setTimeout(() => {
+      if (activeGameId === gameId) {
+        loadedGames.add(gameId);
+        syncNavIndicators();
+        revealFrame(gameId);
+      }
+    }, delayMs);
+  }
+
   function selectGame(gameId, { closeMenu = false, updateHash = true } = {}) {
     const game = getGameById(gameId);
     if (!game) return;
@@ -340,6 +351,7 @@
     }
 
     if (alreadyActive && framesById.has(game.id)) {
+      revealFrame(game.id);
       return;
     }
 
@@ -367,23 +379,24 @@
       framesById.forEach((el) => el.classList.remove('is-active'));
       showLoader(game, 'Preparing stage…');
       createGameFrame(game);
-
-      window.clearTimeout(loaderFallbackTimer);
-      loaderFallbackTimer = window.setTimeout(() => {
-        if (activeGameId === game.id) {
-          loadedGames.add(game.id);
-          syncNavIndicators();
-          revealFrame(game.id);
-        }
-      }, 2400);
+      armLoaderFallback(game.id, 1800);
       return;
     }
 
-    if (loadedGames.has(game.id)) {
+    let docReady = false;
+    try {
+      const rs = existingFrame.contentDocument && existingFrame.contentDocument.readyState;
+      docReady = rs === 'complete' || rs === 'interactive';
+    } catch (_) {}
+
+    if (loadedGames.has(game.id) || docReady) {
+      loadedGames.add(game.id);
+      syncNavIndicators();
       revealFrame(game.id);
     } else {
       framesById.forEach((el) => el.classList.remove('is-active'));
       showLoader(game, 'Loading…');
+      armLoaderFallback(game.id, 1400);
     }
   }
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
    CineTimeline — Chronological Film, TV & Anime Ordering Game
-   Warm Obsidian + Projection Gold Cinema Aesthetic
+   Warm Obsidian + Projection Gold · HD Posters · Click & Drag-and-Drop
    ========================================================================== */
 
 :root {
@@ -8,31 +8,31 @@
   --surface: #12141b;
   --surface-raised: #181c26;
   --surface-hover: #1f2432;
-  --border: rgba(255, 255, 255, 0.085);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
 
   --ink: #f4f1ea;
-  --ink-soft: #a3a8b5;
-  --ink-muted: #6f7585;
+  --ink-soft: #a6abb8;
+  --ink-muted: #757c8d;
 
   --gold: #e5a93c;
-  --gold-bright: #f3c160;
-  --gold-soft: rgba(229, 169, 60, 0.13);
-  --gold-border: rgba(229, 169, 60, 0.34);
+  --gold-bright: #f4c668;
+  --gold-soft: rgba(229, 169, 60, 0.15);
+  --gold-border: rgba(229, 169, 60, 0.42);
 
   --ok: #34d399;
-  --ok-soft: rgba(52, 211, 153, 0.13);
-  --ok-border: rgba(52, 211, 153, 0.36);
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --ok-border: rgba(52, 211, 153, 0.4);
 
   --bad: #f87171;
-  --bad-soft: rgba(248, 113, 113, 0.13);
-  --bad-border: rgba(248, 113, 113, 0.36);
+  --bad-soft: rgba(248, 113, 113, 0.14);
+  --bad-border: rgba(248, 113, 113, 0.4);
 
   --sky: #38bdf8;
-  --sky-soft: rgba(56, 189, 248, 0.13);
+  --sky-soft: rgba(56, 189, 248, 0.14);
 
   --coral: #fb923c;
-  --coral-soft: rgba(251, 146, 60, 0.13);
+  --coral-soft: rgba(251, 146, 60, 0.14);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -75,16 +75,16 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(80% 45% at 50% 0%, rgba(229, 169, 60, 0.065) 0%, transparent 62%),
+    radial-gradient(80% 45% at 50% 0%, rgba(229, 169, 60, 0.07) 0%, transparent 62%),
     var(--bg);
 }
 
 /* Header */
 .header {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 18px 20px 10px;
+  padding: 16px 20px 8px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -159,7 +159,7 @@ button:focus-visible {
 .lives-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   padding: 6px 11px;
   border-radius: 999px;
   background: var(--surface);
@@ -182,9 +182,9 @@ button:focus-visible {
 /* Controls Toolbar */
 .toolbar {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 6px 20px 14px;
+  padding: 6px 20px 12px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -246,12 +246,12 @@ button:focus-visible {
 .main {
   flex: 1 1 auto;
   width: 100%;
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 4px 20px 28px;
+  padding: 4px 20px 26px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
 }
 
 /* Active Mystery Card */
@@ -259,7 +259,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .deck-prompt {
@@ -270,19 +270,31 @@ button:focus-visible {
 
 .active-card {
   width: 100%;
-  max-width: 440px;
-  padding: 20px 22px;
+  max-width: 480px;
+  padding: 16px 18px;
   border-radius: 18px;
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(229, 169, 60, 0.08) 0%, transparent 55%),
+    radial-gradient(120% 90% at 100% 0%, rgba(229, 169, 60, 0.09) 0%, transparent 55%),
     var(--surface-raised);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.44);
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  position: relative;
-  animation: card-enter 340ms var(--ease);
+  align-items: center;
+  gap: 16px;
+  cursor: grab;
+  user-select: none;
+  animation: card-enter 320ms var(--ease);
+  transition: transform 200ms var(--ease), border-color 200ms ease, opacity 180ms ease;
+}
+
+.active-card:hover {
+  border-color: var(--gold-border);
+}
+
+.active-card.is-dragging {
+  cursor: grabbing;
+  opacity: 0.65;
+  transform: scale(0.97);
 }
 
 @keyframes card-enter {
@@ -294,6 +306,47 @@ button:focus-visible {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+.poster-box {
+  width: 72px;
+  height: 106px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  background: linear-gradient(145deg, #1b2030, #12151f);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-box .poster-fallback {
+  font-size: 26px;
+  opacity: 0.9;
+}
+
+.poster-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.poster-box img.is-loaded {
+  opacity: 1;
+}
+
+.active-card-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .card-top {
@@ -339,33 +392,32 @@ button:focus-visible {
   color: var(--gold-bright);
   padding: 3px 10px;
   border-radius: 8px;
-  background: rgba(229, 169, 60, 0.1);
+  background: rgba(229, 169, 60, 0.12);
   border: 1px dashed var(--gold-border);
 }
 
 .active-card-title {
   margin: 0;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.22;
 }
 
 .active-card-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--ink-soft);
 }
 
-.active-card-emoji {
-  font-size: 18px;
+.drag-hint {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
 }
 
 /* Feedback Banner */
 .feedback {
-  min-height: 28px;
+  min-height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -413,52 +465,55 @@ button:focus-visible {
   position: relative;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 18px 8px 22px;
+  padding: 18px 14px 22px;
   border-radius: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
 }
 
-/* Subtle horizontal film track line */
+/* NOTE: margin: 0 auto centers when narrow WITHOUT clipping the left side when overflowing! */
 .timeline-track {
   display: flex;
   align-items: stretch;
-  gap: 8px;
+  gap: 10px;
   width: max-content;
-  min-width: 100%;
-  justify-content: center;
-  padding: 0 12px;
+  margin: 0 auto;
+  padding: 0 8px;
   position: relative;
 }
 
 /* Drop Slot Button */
 .drop-slot {
   flex: 0 0 auto;
-  min-width: 96px;
-  padding: 12px 10px;
+  min-width: 110px;
+  padding: 14px 12px;
   border-radius: 14px;
-  border: 1.5px dashed rgba(229, 169, 60, 0.34);
-  background: rgba(229, 169, 60, 0.045);
+  border: 1.5px dashed rgba(229, 169, 60, 0.5);
+  background: rgba(229, 169, 60, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
   color: var(--gold-bright);
   transition:
-    background-color 220ms var(--ease),
-    border-color 220ms var(--ease),
-    transform 240ms var(--ease),
-    min-width 240ms var(--ease);
+    background-color 200ms var(--ease),
+    border-color 200ms var(--ease),
+    transform 220ms var(--ease),
+    min-width 220ms var(--ease),
+    box-shadow 200ms ease;
 }
 
-.drop-slot:hover:not(:disabled) {
-  background: rgba(229, 169, 60, 0.14);
+.drop-slot:hover:not(:disabled),
+.drop-slot.is-dragover {
+  background: rgba(229, 169, 60, 0.2);
   border-color: var(--gold-bright);
+  border-style: solid;
   transform: translateY(-3px);
-  min-width: 112px;
+  min-width: 126px;
+  box-shadow: 0 10px 24px rgba(229, 169, 60, 0.15);
 }
 
 .drop-slot:active:not(:disabled) {
@@ -471,22 +526,29 @@ button:focus-visible {
 }
 
 .drop-plus {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--gold-soft);
-  border: 1px solid var(--gold-border);
+  background: var(--gold);
+  color: #111216;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 800;
   line-height: 1;
+}
+
+.drop-cta {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.02em;
 }
 
 .drop-range {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   text-align: center;
   color: var(--ink-soft);
   line-height: 1.3;
@@ -494,14 +556,13 @@ button:focus-visible {
 
 /* Placed Timeline Card */
 .placed-card {
-  flex: 0 0 176px;
-  padding: 14px 13px;
+  flex: 0 0 166px;
+  padding: 10px;
   border-radius: 14px;
   background: var(--surface-raised);
   border: 1px solid var(--border-strong);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 8px;
   transition: transform 280ms var(--ease), border-color 240ms ease, background-color 240ms ease;
 }
@@ -522,6 +583,62 @@ button:focus-visible {
   border-color: var(--gold-border);
 }
 
+.placed-poster {
+  width: 100%;
+  height: 128px;
+  border-radius: 9px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(145deg, #1b2030, #12151f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placed-poster .poster-fallback {
+  font-size: 28px;
+}
+
+.placed-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.placed-poster img.is-loaded {
+  opacity: 1;
+}
+
+.placed-year-badge {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(10, 11, 14, 0.88);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-bright);
+  backdrop-filter: blur(8px);
+}
+
+.placed-card.is-new-ok .placed-year-badge {
+  border-color: var(--ok-border);
+  color: var(--ok);
+}
+
+.placed-card.is-new-bad .placed-year-badge {
+  border-color: var(--bad-border);
+  color: var(--bad);
+}
+
 @keyframes pop-in {
   0% {
     opacity: 0;
@@ -534,48 +651,26 @@ button:focus-visible {
 }
 
 @keyframes shake-in {
-  0% {
-    opacity: 0;
-    transform: translateX(-8px);
-  }
-  30% {
-    opacity: 1;
-    transform: translateX(7px);
-  }
-  60% {
-    transform: translateX(-4px);
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
-.placed-year {
-  font-family: var(--font-mono);
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--gold-bright);
-  line-height: 1;
-}
-
-.placed-card.is-new-ok .placed-year {
-  color: var(--ok);
-}
-
-.placed-card.is-new-bad .placed-year {
-  color: var(--bad);
+  0% { opacity: 0; transform: translateX(-8px); }
+  30% { opacity: 1; transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
 }
 
 .placed-title {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.26;
   color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .placed-sub {
-  font-size: 11px;
+  font-size: 10.5px;
+  font-family: var(--font-mono);
   color: var(--ink-muted);
   display: flex;
   align-items: center;
@@ -663,8 +758,16 @@ button:focus-visible {
     padding-left: 14px;
     padding-right: 14px;
   }
+  .active-card {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+  .poster-box {
+    width: 58px;
+    height: 86px;
+  }
   .active-card-title {
-    font-size: 19px;
+    font-size: 17px;
   }
   .timeline-viewport {
     overflow-x: hidden;
@@ -676,6 +779,7 @@ button:focus-visible {
     flex-direction: column;
     width: 100%;
     padding: 0;
+    margin: 0;
   }
   .drop-slot {
     flex-direction: row;
@@ -684,7 +788,8 @@ button:focus-visible {
     padding: 9px 12px;
     justify-content: center;
   }
-  .drop-slot:hover:not(:disabled) {
+  .drop-slot:hover:not(:disabled),
+  .drop-slot.is-dragover {
     min-width: 0;
     transform: none;
   }
@@ -694,11 +799,24 @@ button:focus-visible {
     flex-direction: row;
     align-items: center;
     gap: 12px;
-    padding: 11px 13px;
+    padding: 9px 11px;
+  }
+  .placed-poster {
+    width: 52px;
+    height: 70px;
+    flex-shrink: 0;
+  }
+  .placed-year-badge {
+    position: static;
+    align-self: flex-start;
+    margin-bottom: 4px;
   }
   .placed-body {
     flex: 1 1 auto;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
   }
 }
 

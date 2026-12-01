@@ -1977,6 +1977,7 @@
 
       async function callGeminiGroundedWithTimeout(prompt, timeoutMs = 4500) {
         const apiKey = '';
+        if (!apiKey) return null;
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {

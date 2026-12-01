@@ -3617,3 +3617,189 @@ body[data-view="blind"] .main-shell {
 
 
 
+
+/* ==========================================================================
+   ALLABOUTCINE PC REDESIGN — FRAMED CINEMA GALLERY DUEL (DESKTOP >= 768px)
+   Replaces stretched edge-to-edge split panels on PC with framed poster cards
+   ========================================================================== */
+@media (min-width: 768px) {
+  body[data-view="arena"] {
+    background:
+      radial-gradient(80% 55% at 50% 0%, rgba(229, 169, 60, 0.08) 0%, transparent 62%),
+      var(--bg);
+  }
+
+  body[data-view="arena"] .topbar {
+    position: sticky;
+    top: 0;
+    background: rgba(var(--bg-rgb), 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    pointer-events: auto;
+  }
+
+  body[data-view="arena"] .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 10px 24px;
+  }
+
+  body[data-view="arena"] .main-shell {
+    height: calc(100dvh - 58px);
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 24px 28px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  body[data-view="arena"] .arena-view {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+  }
+
+  body[data-view="arena"] .arena-meta {
+    position: static;
+    width: 100%;
+    max-width: 848px;
+    margin: 0 auto;
+    pointer-events: auto;
+  }
+
+  body[data-view="arena"] .custom-arena-caption {
+    position: static;
+    transform: none;
+    margin: 0 auto;
+    pointer-events: auto;
+  }
+
+  body[data-view="arena"] .arena-stage-wrap {
+    width: 100%;
+    max-width: 860px !important;
+    height: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body[data-view="arena"] .arena-stage {
+    width: 100%;
+    height: 100%;
+    max-height: min(68dvh, 570px);
+    gap: 24px !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body[data-view="arena"] .arena-card {
+    flex: 0 1 390px !important;
+    width: 100% !important;
+    max-width: 390px;
+    height: 100% !important;
+    max-height: 550px;
+    min-height: 360px;
+    border-radius: 22px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52) !important;
+    overflow: hidden;
+    transition:
+      transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.24s ease,
+      box-shadow 0.3s ease,
+      filter 0.28s ease,
+      opacity 0.28s ease !important;
+  }
+
+  body[data-view="arena"] #card-top {
+    border-right: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+
+  body[data-view="arena"] .arena-stage:hover .arena-card:not(:hover) {
+    filter: brightness(0.82);
+  }
+
+  body[data-view="arena"] .arena-stage .arena-card:hover {
+    flex: 0 1 390px !important;
+    transform: translateY(-7px) scale(1.015) !important;
+    border-color: var(--accent) !important;
+    box-shadow:
+      0 28px 64px rgba(0, 0, 0, 0.66),
+      0 0 0 1px rgba(229, 169, 60, 0.38) !important;
+  }
+
+  body[data-view="arena"] .arena-card.picked-win {
+    flex: 0 1 390px !important;
+    transform: translateY(-8px) scale(1.025) !important;
+    border-color: var(--accent) !important;
+    box-shadow:
+      0 0 0 2px var(--accent),
+      0 28px 64px rgba(0, 0, 0, 0.7) !important;
+  }
+
+  body[data-view="arena"] .arena-card.picked-lose {
+    opacity: 0.25;
+    transform: scale(0.96) !important;
+  }
+
+  body[data-view="arena"] .card-streak {
+    top: 14px;
+    left: 14px;
+  }
+
+  body[data-view="arena"] .card-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 11, 14, 0.06) 0%,
+      rgba(10, 11, 14, 0.02) 44%,
+      rgba(10, 11, 14, 0.84) 80%,
+      rgba(10, 11, 14, 0.96) 100%
+    );
+  }
+
+  body[data-view="arena"] .card-label {
+    padding: 20px 22px 22px;
+  }
+
+  body[data-view="arena"] .card-title {
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.12;
+  }
+
+  body[data-view="arena"] .vs-medallion {
+    margin: 0 !important;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    background: rgba(18, 20, 27, 0.94);
+    border: 1px solid rgba(229, 169, 60, 0.36);
+    color: var(--accent);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  }
+
+  body[data-view="arena"] .arena-stage.layout-horizontal .vs-medallion {
+    margin: 0 !important;
+  }
+
+  body[data-view="arena"] .arena-stage.layout-vertical {
+    flex-direction: column !important;
+    max-height: none;
+    gap: 16px !important;
+  }
+
+  body[data-view="arena"] .arena-stage.layout-vertical .arena-card {
+    max-width: 560px;
+    max-height: 260px;
+    min-height: 200px;
+  }
+}

@@ -1037,11 +1037,18 @@
         : state.difficulty === 'hard'
         ? 'Hard · '
         : '';
-    els.poolIndicator.textContent = `${diffTag}${label} · ${count} people`;
-    els.selectedSummary.textContent = `${diffTag}${label} · ${count} people`;
+    els.poolIndicator.textContent = `${diffTag}${label} · ${count} entries`;
+    els.selectedSummary.textContent = `${diffTag}${label} · ${count} entries`;
     els.startBtnLabel.textContent =
-      count > 0 ? `Start Round · ${count} people` : 'No matches — pick another section';
+      count > 0 ? `Start Round · ${count} entries` : 'No matches — pick another section';
     els.startGameBtn.disabled = count === 0;
+  }
+
+  function getClueLabel(person, index) {
+    if (person && Array.isArray(person.clueLabels) && person.clueLabels[index]) {
+      return person.clueLabels[index];
+    }
+    return CLUE_LABELS[index] || `Clue ${index + 1}`;
   }
 
   function updateHeaderStats() {
@@ -1116,7 +1123,7 @@
       card.appendChild(val);
       els.cluesGrid.appendChild(card);
 
-      clueCardEls.push({ card, meta, val });
+      clueCardEls.push({ card, label, meta, val });
     }
   }
 
@@ -1128,7 +1135,7 @@
 
     const idx = Math.max(0, state.revealedCount - 1);
     const dur = state.roundDurations[idx];
-    els.spotlightTag.textContent = `${String(idx + 1).padStart(2, '0')} · ${CLUE_LABELS[idx]} (${formatSec(dur)}s)`;
+    els.spotlightTag.textContent = `${String(idx + 1).padStart(2, '0')} · ${getClueLabel(person, idx)} (${formatSec(dur)}s)`;
     els.spotlightValue.textContent = person.clues[idx];
 
     if (animate) {
@@ -1148,6 +1155,7 @@
 
     for (let i = 0; i < TOTAL_CLUES; i++) {
       const slot = clueCardEls[i];
+      if (slot.label) slot.label.textContent = getClueLabel(person, i);
       const isUnlocked = i < state.revealedCount;
       const isLatest = i === state.revealedCount - 1 && state.phase === 'playing';
       const isNext = i === state.revealedCount && state.phase === 'playing';
@@ -1249,7 +1257,7 @@
 
     const shownClueNum = Math.max(1, state.revealedCount);
     els.clueCounterBadge.textContent = `Clue ${shownClueNum} / ${TOTAL_CLUES}`;
-    els.activeClueName.textContent = CLUE_LABELS[shownClueNum - 1] || '';
+    els.activeClueName.textContent = getClueLabel(state.currentPerson, shownClueNum - 1);
 
     const padLen = totalSec >= 100 ? 5 : 4;
     const formattedTotal = elapsedSec.toFixed(1).padStart(padLen, '0');

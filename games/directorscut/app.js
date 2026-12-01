@@ -2,6 +2,9 @@
   'use strict';
 
   const STATS_KEY = 'directorscut_stats_v1';
+  const TMDB_API_KEY = '1114624ba1ff059194414aa9b0dcf9dd';
+  const TMDB_POSTER = 'https://image.tmdb.org/t/p/w342';
+  const TMDB_PROFILE = 'https://image.tmdb.org/t/p/w185';
   const DB = window.DIRECTORS_CUT_DB || [];
 
   // DOM
@@ -22,6 +25,9 @@
   const blitzScoreBig = document.getElementById('blitz-score-big');
   const blitzSummaryText = document.getElementById('blitz-summary-text');
   const blitzRestartBtn = document.getElementById('blitz-restart-btn');
+
+  // Media Cache
+  const photoCache = new Map();
 
   // State
   let mode = 'clues'; // 'clues' | 'impostor' | 'blitz'
@@ -73,6 +79,16 @@
       .replace(/"/g, '&quot;');
   }
 
+  function initialsOf(name) {
+    return String(name)
+      .replace(/\(.*?\)/g, '')
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join('');
+  }
+
   function shuffle(arr) {
     const out = [...arr];
     for (let i = out.length - 1; i > 0; i--) {
@@ -80,6 +96,84 @@
       [out[i], out[j]] = [out[j], out[i]];
     }
     return out;
+  }
+
+  // =========================================================================
+  // TMDB HD Photo Fetcher (Movies/TV Posters + Director Portraits)
+  // =========================================================================
+  async function fetchDirectorPhoto(name) {
+    const key = `person:${name.toLowerCase()}`;
+    if (photoCache.has(key)) return photoCache.get(key);
+    photoCache.set(key, null);
+
+    // Handle duo names cleanly (e.g., "Coen Brothers" -> "Joel Coen", "Baran bo Odar & Jantje Friese" -> "Baran bo Odar")
+    let query = name;
+    if (/coen brothers/i.test(name)) query = 'Joel Coen';
+    else if (name.includes('&')) query = name.split('&')[0].trim();
+
+    try {
+      const res = await fetch(
+        `https://api.themoviedb.org/3/search/person?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(query)}`
+      );
+      if (res.ok) {
+        const data = await res.json();
+        const hit = data.results && data.results.find((r) => r.profile_path);
+        if (hit && hit.profile_path) {
+          const url = `${TMDB_PROFILE}${hit.profile_path}`;
+          photoCache.set(key, url);
+          return url;
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function fetchWorkPoster(work) {
+    const cleanTitle = work.title.replace(/\s*\(Key Episodes\)/i, '').trim();
+    const key = `work:${cleanTitle.toLowerCase()}:${work.year}`;
+    if (photoCache.has(key)) return photoCache.get(key);
+    photoCache.set(key, null);
+
+    try {
+      let res = await fetch(
+        `https://api.themoviedb.org/3/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}&year=${work.year}`
+      );
+      let data = res.ok ? await res.json() : null;
+      let hit = data && data.results && data.results.find((r) => r.poster_path);
+
+      if (!hit) {
+        res = await fetch(
+          `https://api.themoviedb.org/3/search/tv?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}&first_air_date_year=${work.year}`
+        );
+        data = res.ok ? await res.json() : null;
+        hit = data && data.results && data.results.find((r) => r.poster_path);
+      }
+
+      if (!hit) {
+        res = await fetch(
+          `https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}`
+        );
+        data = res.ok ? await res.json() : null;
+        hit = data && data.results && data.results.find((r) => r.poster_path);
+      }
+
+      if (hit && hit.poster_path) {
+        const url = `${TMDB_POSTER}${hit.poster_path}`;
+        photoCache.set(key, url);
+        return url;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function hydrateImg(imgEl, promise) {
+    if (!imgEl) return;
+    promise.then((url) => {
+      if (!url || !imgEl.isConnected) return;
+      imgEl.src = url;
+      imgEl.onload = () => imgEl.classList.add('is-loaded');
+      if (imgEl.complete && imgEl.naturalWidth > 0) imgEl.classList.add('is-loaded');
+    });
   }
 
   function getPool() {
@@ -93,6 +187,14 @@
     const chosen = list[Math.floor(Math.random() * list.length)];
     lastDirectorName = chosen.name;
     return chosen;
+  }
+
+  function pickDistractors(pool, target, count = 3) {
+    const sameRegion = pool.filter((d) => d.name !== target.name && d.region === target.region);
+    if (sameRegion.length >= count) {
+      return shuffle(sameRegion).slice(0, count);
+    }
+    return shuffle(pool.filter((d) => d.name !== target.name)).slice(0, count);
   }
 
   function stopBlitzTimer() {
@@ -148,16 +250,8 @@
     saveBest();
   }
 
-  function pickDistractors(pool, target, count = 3) {
-    const sameRegion = pool.filter((d) => d.name !== target.name && d.region === target.region);
-    if (sameRegion.length >= count) {
-      return shuffle(sameRegion).slice(0, count);
-    }
-    return shuffle(pool.filter((d) => d.name !== target.name)).slice(0, count);
-  }
-
   // =========================================================================
-  // Mode 1: Filmography Clues
+  // Mode 1: Filmography Clues (HD Poster Gallery + Director Portrait Options)
   // =========================================================================
   function setupCluesRound() {
     const pool = getPool();
@@ -181,8 +275,7 @@
 
   function cluesPoints() {
     if (!currentRound) return 100;
-    const base = Math.max(40, 120 - (currentRound.revealed - 1) * 20 - (currentRound.showTrait ? 15 : 0));
-    return base;
+    return Math.max(40, 120 - (currentRound.revealed - 1) * 20 - (currentRound.showTrait ? 15 : 0));
   }
 
   function renderCluesCard() {
@@ -196,14 +289,18 @@
         <span>${answered ? escapeHtml(r.target.origin) : `Clue ${r.revealed} of ${r.works.length}`}</span>
       </div>
       <h2 class="prompt-heading">Who directed ${shownWorks.length === 1 ? 'this work' : 'these works'}?</h2>
-      <div class="clue-chips">
+      <div class="clue-posters">
         ${shownWorks
           .map(
-            (w) => `
-          <span class="clue-chip">
-            <span>${escapeHtml(w.title)}</span>
-            <span class="yr">${w.year}</span>
-          </span>`
+            (w, idx) => `
+          <div class="poster-clue-card">
+            <div class="poster-clue-media">
+              <span class="fallback-glyph" aria-hidden="true">🎬</span>
+              <img data-work-idx="${idx}" alt="${escapeHtml(w.title)}" decoding="async" />
+              <span class="poster-clue-yr">${w.year}</span>
+            </div>
+            <div class="poster-clue-title">${escapeHtml(w.title)}</div>
+          </div>`
           )
           .join('')}
       </div>
@@ -211,7 +308,7 @@
       <div class="clue-actions">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button id="reveal-film-btn" type="button" class="btn-hint" ${!moreFilmsLeft || answered ? 'disabled' : ''}>
-            + Reveal Another Title (${r.revealed}/${r.works.length})
+            + Reveal Another Poster (${r.revealed}/${r.works.length})
           </button>
           <button id="reveal-trait-btn" type="button" class="btn-hint" ${r.showTrait || answered ? 'disabled' : ''}>
             Style Hint
@@ -220,6 +317,11 @@
         <span class="points-preview">Worth +${cluesPoints()} pts</span>
       </div>
     `;
+
+    shownWorks.forEach((w, idx) => {
+      const img = promptCard.querySelector(`img[data-work-idx="${idx}"]`);
+      hydrateImg(img, fetchWorkPoster(w));
+    });
 
     const revealFilmBtn = document.getElementById('reveal-film-btn');
     const revealTraitBtn = document.getElementById('reveal-trait-btn');
@@ -247,22 +349,30 @@
       btn.className = 'option-btn';
       btn.dataset.value = dir.name;
       btn.innerHTML = `
-        <span class="opt-main">${escapeHtml(dir.name)}</span>
-        <span class="opt-sub">${escapeHtml(dir.origin)}</span>
+        <span class="opt-avatar">
+          <span>${escapeHtml(initialsOf(dir.name))}</span>
+          <img alt="${escapeHtml(dir.name)}" decoding="async" />
+        </span>
+        <span class="opt-text">
+          <span class="opt-main">${escapeHtml(dir.name)}</span>
+          <span class="opt-sub">${escapeHtml(dir.origin)}</span>
+        </span>
       `;
+      hydrateImg(btn.querySelector('.opt-avatar img'), fetchDirectorPhoto(dir.name));
       btn.addEventListener('click', () => handleAnswer(dir.name === correctName, btn, correctName));
       optionsGrid.appendChild(btn);
     });
   }
 
   // =========================================================================
-  // Mode 2: Spot the Impostor
+  // Mode 2: Spot the Impostor (Featured Director Portrait + 4 Movie Posters)
   // =========================================================================
   function setupImpostorRound() {
     const pool = getPool();
     const target = pickDirector(pool, 3);
-    const otherPool = pool.filter((d) => d.name !== target.name);
-    const otherDir = otherPool[Math.floor(Math.random() * otherPool.length)];
+    const otherPool = pool.filter((d) => d.name !== target.name && d.region === target.region);
+    const fallbackPool = otherPool.length ? otherPool : pool.filter((d) => d.name !== target.name);
+    const otherDir = fallbackPool[Math.floor(Math.random() * fallbackPool.length)];
     const realWorks = shuffle(target.works).slice(0, 3).map((w) => ({
       ...w,
       director: target.name,
@@ -287,9 +397,19 @@
         <span>Spot the Impostor</span>
         <span>${escapeHtml(target.origin)}</span>
       </div>
-      <h2 class="prompt-heading">Which title was NOT directed by ${escapeHtml(target.name)}?</h2>
+      <div class="director-spotlight">
+        <div class="director-portrait-lg">
+          <span>${escapeHtml(initialsOf(target.name))}</span>
+          <img id="impostor-dir-img" alt="${escapeHtml(target.name)}" decoding="async" />
+        </div>
+        <div>
+          <h2 class="prompt-heading">Which title was NOT directed by ${escapeHtml(target.name)}?</h2>
+        </div>
+      </div>
       <p class="trait-quote">${escapeHtml(target.trait)}</p>
     `;
+
+    hydrateImg(document.getElementById('impostor-dir-img'), fetchDirectorPhoto(target.name));
 
     optionsGrid.innerHTML = '';
     choices.forEach((item) => {
@@ -298,9 +418,16 @@
       btn.className = 'option-btn';
       btn.dataset.value = item.title;
       btn.innerHTML = `
-        <span class="opt-main">${escapeHtml(item.title)}</span>
-        <span class="opt-sub">${item.year}</span>
+        <span class="opt-avatar is-poster">
+          <span>🎬</span>
+          <img alt="${escapeHtml(item.title)}" decoding="async" />
+        </span>
+        <span class="opt-text">
+          <span class="opt-main">${escapeHtml(item.title)}</span>
+          <span class="opt-sub">${item.year}</span>
+        </span>
       `;
+      hydrateImg(btn.querySelector('.opt-avatar img'), fetchWorkPoster(item));
       btn.addEventListener('click', () =>
         handleAnswer(item.isImpostor, btn, fakeWork.title, `${fakeWork.title} (${fakeWork.year}) was directed by ${fakeWork.director}.`)
       );
@@ -309,7 +436,7 @@
   }
 
   // =========================================================================
-  // Mode 3: 60s Auteur Blitz
+  // Mode 3: 60s Auteur Blitz (Movie Poster + Director Portrait Options)
   // =========================================================================
   function setupBlitzRound() {
     const pool = getPool();
@@ -330,10 +457,19 @@
         <span>60s Auteur Blitz</span>
         <span>${work.year}</span>
       </div>
-      <h2 class="prompt-heading">${escapeHtml(work.title)}</h2>
-      <div style="font-size:13px;color:var(--ink-soft);">Tap the director / creator as fast as you can.</div>
+      <div class="blitz-feature">
+        <div class="blitz-poster">
+          <span>🎬</span>
+          <img id="blitz-work-img" alt="${escapeHtml(work.title)}" decoding="async" />
+        </div>
+        <div>
+          <h2 class="prompt-heading">${escapeHtml(work.title)}</h2>
+          <div style="font-size:13px;color:var(--ink-soft);margin-top:6px;">Tap the director / creator as fast as you can.</div>
+        </div>
+      </div>
     `;
 
+    hydrateImg(document.getElementById('blitz-work-img'), fetchWorkPoster(work));
     renderDirectorOptions(options, target.name);
   }
 
@@ -383,17 +519,15 @@
       const pts = mode === 'clues' ? cluesPoints() : 100 + Math.min(streak - 1, 4) * 15;
       score += pts;
       resultBar.className = 'result-bar is-visible is-ok';
-      resultMsg.textContent =
-        customExplanation
-          ? `Nailed it! ${customExplanation} (+${pts} pts)`
-          : `Correct! ${correctVal} (+${pts} pts)`;
+      resultMsg.textContent = customExplanation
+        ? `Nailed it! ${customExplanation} (+${pts} pts)`
+        : `Correct! ${correctVal} (+${pts} pts)`;
     } else {
       streak = 0;
       resultBar.className = 'result-bar is-visible is-bad';
-      resultMsg.textContent =
-        customExplanation
-          ? `Not quite — ${customExplanation}`
-          : `Not quite — it was ${correctVal}.`;
+      resultMsg.textContent = customExplanation
+        ? `Not quite — ${customExplanation}`
+        : `Not quite — it was ${correctVal}.`;
     }
 
     updateStats();
