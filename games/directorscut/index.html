@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Director's Cut — Match the Auteur, Impostor &amp; 60s Blitz</title>
+  <meta name="description" content="Test your knowledge of Hollywood, Indian, Kannada, TV, and Anime directors across Filmography Clues, Spot the Impostor, and 60s Auteur Blitz." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="brand-title">Director's<span>Cut</span></h1>
+
+      <div class="stats">
+        <div class="stat-pill">
+          <span class="lbl">Score</span>
+          <span id="stat-score" class="val gold">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="lbl">Streak</span>
+          <span id="stat-streak" class="val">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="lbl">Best</span>
+          <span id="stat-best" class="val">0</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="segmented" role="group" aria-label="Game mode">
+        <button type="button" class="seg-btn is-active" data-mode="clues">Filmography Clues</button>
+        <button type="button" class="seg-btn" data-mode="impostor">Spot the Impostor</button>
+        <button type="button" class="seg-btn" data-mode="blitz">60s Blitz</button>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Region filter">
+        <button type="button" class="seg-btn is-active" data-region="all">All</button>
+        <button type="button" class="seg-btn" data-region="global">Global</button>
+        <button type="button" class="seg-btn" data-region="indian">Indian &amp; Kannada</button>
+        <button type="button" class="seg-btn" data-region="anime-tv">Anime &amp; TV</button>
+      </div>
+    </div>
+
+    <main class="stage">
+      <div id="blitz-bar-wrap" class="blitz-bar-wrap">
+        <div class="blitz-meta">
+          <span id="blitz-timer-text">60.0s remaining</span>
+          <span id="blitz-combo-text">×1 Combo</span>
+        </div>
+        <div class="blitz-track">
+          <div id="blitz-fill" class="blitz-fill"></div>
+        </div>
+      </div>
+
+      <section id="play-area">
+        <article id="prompt-card" class="prompt-card"></article>
+        <div id="options-grid" class="options-grid" style="margin-top:14px;"></div>
+        <div id="result-bar" class="result-bar" style="margin-top:14px;" role="status" aria-live="polite">
+          <div id="result-msg" class="result-msg"></div>
+          <button id="next-round-btn" type="button" class="btn-primary">Next Round →</button>
+        </div>
+      </section>
+
+      <section id="blitz-summary" class="blitz-summary" aria-live="polite">
+        <div style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);">60s Auteur Blitz Complete</div>
+        <div id="blitz-score-big" class="blitz-score-big">0</div>
+        <p id="blitz-summary-text" style="margin:0;color:var(--ink-soft);font-size:14px;"></p>
+        <button id="blitz-restart-btn" type="button" class="btn-primary">Run Blitz Again</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="./directors-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AllAboutCine — Movies, TV Series, Actors, Directors &amp; Anime Games</title>
+  <meta
+    name="description"
+    content="Seven curated games all about movies, TV series, actors, directors, and anime: CineSpotle, CinePalette, PickOff, GuessASAP, CineTimeline, Director's Cut, and CineConnections."
+  />
+  <meta name="theme-color" content="#0a0b0e" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e5a93c' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e5a93c'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <h1 class="sr-only">AllAboutCine — Unified Cinema and Pop-Culture Games</h1>
+
+    <!-- Slim Top Navigation Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button
+          id="menu-toggle-btn"
+          type="button"
+          class="menu-trigger"
+          aria-label="Open games menu"
+          aria-controls="game-sidebar"
+          aria-expanded="false"
+          title="Switch games (Alt+M)"
+        >
+          <svg class="hamburger-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line class="line line-top" x1="2.5" y1="4" x2="15.5" y2="4" />
+            <line class="line line-mid" x1="2.5" y1="9" x2="15.5" y2="9" />
+            <line class="line line-bot" x1="2.5" y1="14" x2="15.5" y2="14" />
+          </svg>
+        </button>
+
+        <button
+          id="brand-menu-btn"
+          type="button"
+          class="brand-trigger"
+          aria-label="AllAboutCine games menu"
+        >
+          <span class="brand-all">AllAbout</span><span class="brand-cine">Cine</span>
+        </button>
+
+        <span class="topbar-divider" aria-hidden="true"></span>
+
+        <button
+          id="active-game-chip"
+          type="button"
+          class="active-game-chip"
+          aria-label="Current game — click to switch games"
+          title="Click to switch games"
+        >
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span id="active-game-label" class="chip-label">CineSpotle</span>
+          <svg class="chip-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 6.5L8 10l3.5-3.5" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <div class="cycle-group" role="group" aria-label="Cycle games">
+          <button
+            id="prev-game-btn"
+            type="button"
+            class="icon-action"
+            aria-label="Previous game"
+            title="Previous game"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.5 5L7.5 10l5 5" />
+            </svg>
+          </button>
+          <button
+            id="next-game-btn"
+            type="button"
+            class="icon-action"
+            aria-label="Next game"
+            title="Next game"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.5 5l5 5-5 5" />
+            </svg>
+          </button>
+        </div>
+
+        <button
+          id="reload-game-btn"
+          type="button"
+          class="icon-action icon-action-bordered"
+          aria-label="Reload current game"
+          title="Reload current game"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16.25 10a6.25 6.25 0 1 1-1.6-4.18" />
+            <path d="M16.25 3.75v3h-3" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Blurred Scrim Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Slide-Out Left Sidebar -->
+    <aside
+      id="game-sidebar"
+      class="sidebar"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Switch games"
+      aria-hidden="true"
+    >
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-title">
+            <span class="brand-all">AllAbout</span><span class="brand-cine">Cine</span>
+          </div>
+          <span class="sidebar-subtitle">7 Games · Movies, TV &amp; Anime</span>
+        </div>
+
+        <button
+          id="sidebar-close-btn"
+          type="button"
+          class="sidebar-close"
+          aria-label="Close games menu"
+          title="Close (Esc)"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-body" aria-label="Available games">
+        <div class="sidebar-section-label">Movies · TV · Actors · Directors · Anime</div>
+        <ul id="game-nav-list" class="game-nav-list">
+          <!-- Rendered dynamically from app.js -->
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="sidebar-reload-btn" type="button" class="sidebar-footer-btn">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16.25 10a6.25 6.25 0 1 1-1.6-4.18" />
+            <path d="M16.25 3.75v3h-3" />
+          </svg>
+          <span>Restart Active Game</span>
+        </button>
+
+        <div class="sidebar-hints" aria-hidden="true">
+          <span>Switch <kbd>Alt</kbd>+<kbd>1–7</kbd></span>
+          <span>Menu <kbd>Alt</kbd>+<kbd>M</kbd></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Full-Viewport Smooth Transition Game Stage -->
+    <main id="game-stage" class="game-stage" aria-live="polite">
+      <div id="stage-loader" class="stage-loader is-visible" aria-hidden="true">
+        <div class="loader-ring"></div>
+        <div id="loader-title" class="loader-title">Loading CineSpotle</div>
+        <div id="loader-sub" class="loader-sub">Preparing stage…</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

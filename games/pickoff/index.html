@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PickOff — Minimalist Choice &amp; Personality Game</title>
+  <meta name="description" content="Make instinctual choices across Movies, TV Series, Actors, Directors, and Anime. Play Multi Choice (10–50), 40-Round Personality, Picky Chooser (Solo, Pass & Play, or Link), Majority Wins (3P), and Yeah · Meh · Nah." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-view="arena">
+  <div id="app">
+    <h1 class="sr-only">PickOff — Minimalist Choice &amp; Personality Game</h1>
+
+    <!-- Minimalist Slim Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button id="btn-brand" type="button" class="brand-btn" aria-label="PickOff Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-text">PickOff</span>
+        </button>
+
+        <!-- Single Clean Context Trigger (opens Setup Sheet) -->
+        <button id="btn-open-setup" type="button" class="context-trigger" aria-label="Change category or game mode">
+          <span id="ctx-category" class="context-cat">🎬 Movies</span>
+          <span class="context-sep" aria-hidden="true">/</span>
+          <span id="ctx-mode" class="context-mode">Multi Choice · 10</span>
+          <svg class="context-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+
+        <nav class="topbar-actions" aria-label="Primary">
+          <button id="btn-nav-standings" type="button" class="nav-ghost">Standings</button>
+          <button id="btn-nav-create" type="button" class="nav-ghost nav-label-hide-sm">Create</button>
+          <button id="btn-open-theme" type="button" class="icon-btn" title="Theme" aria-label="Switch color theme" aria-haspopup="true" aria-expanded="false">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" />
+            </svg>
+          </button>
+          <button id="btn-open-settings" type="button" class="icon-btn" title="Settings" aria-label="Open settings">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-shell">
+
+      <!-- ================================================================
+           VIEW 1: IMMERSIVE 1v1 CHOICE ARENA
+           (10-Round Choice, 40-Round Personality, Picky Chooser, Majority Wins)
+           ================================================================ -->
+      <section id="view-arena" class="arena-view">
+        <div id="arena-custom-caption" class="custom-arena-caption hidden">
+          <h2 id="arena-custom-title"></h2>
+          <p id="arena-custom-subtitle"></p>
+        </div>
+
+        <div id="arena-meta" class="arena-meta">
+          <div class="arena-meta-row">
+            <span id="arena-counter" class="arena-counter tabular">Round <strong>1</strong> / 10</span>
+            <div id="arena-turn-pill" class="arena-turn-pill hidden"></div>
+            <div id="blitz-clock-pill" class="blitz-clock-pill hidden tabular">3.0s</div>
+            <div class="arena-mini-actions">
+              <button id="btn-arena-blind" type="button" class="icon-btn" title="Toggle blind mode (hide names)" aria-label="Toggle blind mode">
+                <svg id="icon-eye-open" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <svg id="icon-eye-closed" class="hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                </svg>
+              </button>
+              <button id="btn-arena-reshuffle" type="button" class="icon-btn" title="New draw" aria-label="New draw">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div id="arena-vote-chips" class="arena-vote-chips hidden"></div>
+          <div class="progress-track">
+            <div id="arena-progress-fill" class="progress-fill" style="width: 10%;"></div>
+          </div>
+          <div id="blitz-timer-bar" class="blitz-timer-bar hidden">
+            <div id="blitz-timer-fill" class="blitz-timer-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <div id="arena-stage-wrap" class="arena-stage-wrap">
+          <div id="arena-stage" class="arena-stage">
+            <div id="card-top" role="button" tabindex="0" class="arena-card" aria-label="Choose first option"></div>
+            <div class="vs-medallion" aria-hidden="true">VS</div>
+            <div id="card-bottom" role="button" tabindex="0" class="arena-card" aria-label="Choose second option"></div>
+          </div>
+
+          <!-- Know Your Friend Hot-Seat Action Bar -->
+          <div id="arena-hotseat-bar" class="hotseat-bar hidden"></div>
+
+          <!-- Blind Pass & Play Privacy Curtain (optional secret handoff) -->
+          <div id="arena-privacy-curtain" class="privacy-curtain hidden">
+            <span id="privacy-prev-status" class="privacy-kicker">Player 1 locked in</span>
+            <h2 id="privacy-next-player" class="privacy-player serif">Pass to Player 2</h2>
+            <p id="privacy-sub" class="privacy-sub">Same round. Previous choices are hidden so your pick stays completely yours.</p>
+            <div id="privacy-dots" class="privacy-dots"></div>
+            <button id="btn-privacy-ready" type="button" class="btn btn-primary btn-lg" style="margin-top: 8px;">Ready — Reveal Choices</button>
+          </div>
+
+          <!-- Majority / Round Verdict Flash Overlay -->
+          <div id="arena-verdict-banner" class="verdict-banner hidden">
+            <span id="verdict-score-pill" class="verdict-score-pill">2 – 1 Majority</span>
+            <h2 id="verdict-winner-name" class="verdict-winner-name serif">Option Wins</h2>
+            <p id="verdict-sub" class="privacy-sub">Advances to the next round.</p>
+            <div id="verdict-votes" class="verdict-votes"></div>
+            <button id="btn-verdict-next" type="button" class="btn btn-primary" style="margin-top: 6px;">Next Round →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 2: YEAH · MEH · NAH (3-CHOICE MODE)
+           ================================================================ -->
+      <section id="view-ymn" class="ymn-view hidden">
+        <div class="arena-meta" style="max-width: 100%;">
+          <div class="arena-meta-row">
+            <span id="ymn-counter" class="arena-counter tabular">Round <strong>1</strong> / 10</span>
+            <div id="ymn-turn-pill" class="arena-turn-pill hidden"></div>
+            <span id="ymn-instruction" style="font-size: 12.5px; color: var(--text-muted);">Assign Yeah · Meh · Nah</span>
+          </div>
+          <div class="progress-track">
+            <div id="ymn-progress-fill" class="progress-fill" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <div class="ymn-stage-wrap">
+          <div id="ymn-grid" class="ymn-grid"></div>
+
+          <!-- Privacy Curtain for Multiplayer Yeah · Meh · Nah -->
+          <div id="ymn-privacy-curtain" class="privacy-curtain hidden">
+            <span id="ymn-privacy-status" class="privacy-kicker">Player 1 locked in</span>
+            <h2 id="ymn-privacy-next" class="privacy-player serif">Pass to Player 2</h2>
+            <p class="privacy-sub">Same three choices. Previous ratings stay hidden.</p>
+            <button id="btn-ymn-privacy-ready" type="button" class="btn btn-primary btn-lg" style="margin-top: 8px;">Ready — Reveal Choices</button>
+          </div>
+        </div>
+
+        <div class="ymn-footer">
+          <button id="btn-ymn-clear" type="button" class="btn btn-secondary btn-sm">Clear</button>
+          <button id="btn-ymn-submit" type="button" class="btn btn-primary" disabled>Lock In →</button>
+          <button id="btn-ymn-skip" type="button" class="btn btn-secondary btn-sm">Skip Trio</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 3: PICKY CHOOSER LINK CHALLENGE / SHARE HUB
+           ================================================================ -->
+      <section id="view-picky-link" class="section-shell hidden">
+        <div id="picky-link-content" class="surface challenge-card"></div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 4: SIMPLE 10-ROUND & MAJORITY WINS RESULTS
+           ================================================================ -->
+      <section id="view-results" class="section-shell hidden">
+        <!-- Majority Wins Squad Breakdown (Shown only for Majority Wins) -->
+        <div id="majority-summary-card" class="surface hero-result hidden"></div>
+
+        <!-- Champion Banner -->
+        <div id="champion-card" class="surface champion-bar">
+          <div style="display:flex; align-items:center; gap:14px; min-width:0;">
+            <div id="champion-thumb"></div>
+            <div style="min-width:0;">
+              <div id="champion-kicker" class="kicker kicker-accent">Champion</div>
+              <div id="champion-name" style="font-size:20px; font-weight:700; letter-spacing:-0.02em; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+              <div id="champion-sub" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
+            </div>
+          </div>
+          <span id="champion-streak-pill" class="tag-pill" style="flex-shrink:0;"></span>
+        </div>
+
+        <!-- Expandable Taste Rating (Shown for 10-Round Choice) -->
+        <div id="taste-card" class="surface" style="overflow:hidden;">
+          <button id="btn-toggle-taste" type="button" style="width:100%; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left;" aria-expanded="false">
+            <div style="min-width:0;">
+              <div class="kicker">Taste Profile</div>
+              <div id="taste-header-archetype" style="font-size:17px; font-weight:700; margin-top:3px;">Balanced Critic</div>
+            </div>
+            <svg id="taste-chevron" style="width:18px; height:18px; color:var(--text-muted); transition:transform 0.25s ease; flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div id="taste-accordion" class="accordion-body">
+            <div class="accordion-inner">
+              <div style="padding:0 20px 20px; display:flex; flex-direction:column; gap:16px; border-top:1px solid var(--border); padding-top:16px;">
+                <div class="segmented" style="align-self:flex-start;">
+                  <button id="tab-this-post" type="button" class="seg-btn active">This Round</button>
+                  <button id="tab-your-persona" type="button" class="seg-btn">Your Persona</button>
+                </div>
+
+                <div id="panel-this-post" style="display:flex; flex-direction:column; gap:14px;">
+                  <div>
+                    <h3 id="post-archetype-title" class="serif" style="margin:0; font-size:26px;"></h3>
+                    <p id="post-archetype-desc" style="margin:4px 0 0; font-size:13px; color:var(--text-muted); line-height:1.55;"></p>
+                  </div>
+                  <div class="metrics-grid">
+                    <div class="metric-box"><div class="metric-label">Crowd Sync</div><div class="metric-num tabular"><span id="metric-crowd-val" style="font-size:28px;color:var(--text);margin:0;">50</span><span>/100</span></div><div id="metric-crowd-cap" class="metric-cap"></div></div>
+                    <div class="metric-box"><div class="metric-label">Rare Taste</div><div class="metric-num tabular"><span id="metric-rare-val" style="font-size:28px;color:var(--text);margin:0;">50</span><span>/100</span></div><div id="metric-rare-cap" class="metric-cap"></div></div>
+                    <div class="metric-box"><div class="metric-label">Hot Takes</div><div class="metric-num tabular"><span id="metric-hot-val" style="font-size:28px;color:var(--text);margin:0;">50</span><span>/100</span></div><div id="metric-hot-cap" class="metric-cap"></div></div>
+                    <div class="metric-box"><div class="metric-label">Signature</div><div class="metric-num tabular"><span id="metric-sig-val" style="font-size:28px;color:var(--text);margin:0;">50</span><span>/100</span></div><div id="metric-sig-cap" class="metric-cap"></div></div>
+                  </div>
+                </div>
+
+                <div id="panel-your-persona" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+                    <div>
+                      <h3 id="persona-archetype-title" class="serif" style="margin:0; font-size:26px;"></h3>
+                      <p id="persona-archetype-desc" style="margin:4px 0 0; font-size:13px; color:var(--text-muted); line-height:1.55;"></p>
+                    </div>
+                    <span id="persona-rounds-badge" class="tag-pill">1 round</span>
+                  </div>
+                  <div class="metrics-grid">
+                    <div class="metric-box"><div class="metric-label">Avg Sync</div><div class="metric-num tabular"><span id="persona-crowd-val" style="font-size:28px;color:var(--text);margin:0;">50</span><span>/100</span></div><div id="persona-crowd-cap" class="metric-cap"></div></div>
+                    <div class="metric-box"><div class="metric-label">Avg Rare</div><div class="metric-num tabular"><span id="persona-rare-val" style="font-size:28px;color:var(--text);margin:0;">50</span><span>/100</span></div><div id="persona-rare-cap" class="metric-cap"></div></div>
+                    <div class="metric-box"><div class="metric-label">Avg Hot Takes</div><div class="metric-num tabular"><span id="persona-hot-val" style="font-size:28px;color:var(--text);margin:0;">50</span><span>/100</span></div><div id="persona-hot-cap" class="metric-cap"></div></div>
+                    <div class="metric-box"><div class="metric-label">Avg Signature</div><div class="metric-num tabular"><span id="persona-sig-val" style="font-size:28px;color:var(--text);margin:0;">50</span><span>/100</span></div><div id="persona-sig-cap" class="metric-cap"></div></div>
+                  </div>
+                  <div id="persona-recent-list" class="pill-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Majority Wins Duel Log -->
+        <div id="majority-log-card" class="surface hidden" style="padding:18px 20px;">
+          <div class="kicker" style="margin-bottom:12px;">Round-by-Round Votes</div>
+          <div id="majority-log-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- Round / All-Time Leaderboard -->
+        <div id="results-lb-header" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div id="lb-mode-toggle" class="segmented">
+            <button id="btn-lb-round" type="button" class="seg-btn active">This Session</button>
+            <button id="btn-lb-all" type="button" class="seg-btn">All-Time</button>
+          </div>
+          <button id="btn-results-standings" type="button" class="nav-ghost" style="font-size:12px;">Full Standings →</button>
+        </div>
+
+        <div id="leaderboard-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+        <div class="action-bar" style="padding-top:8px;">
+          <button id="btn-play-next-pool" type="button" class="btn btn-primary">Play Fresh Round →</button>
+          <button id="btn-rematch-same" type="button" class="btn btn-secondary">Repeat Same Choices</button>
+          <button id="btn-share-current" type="button" class="btn btn-secondary">Share Deck</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 5: PERSONALITY & MULTIPLAYER COMPARISON REPORT
+           (40-Round Personality & Picky Chooser Solo / Pass & Play / Link)
+           ================================================================ -->
+      <section id="view-personality" class="section-shell hidden">
+        <!-- Link Forward Banner (when async Picky Chooser still has remaining players or share back) -->
+        <div id="pers-link-banner" class="surface hidden" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px; border-color:var(--accent-border);"></div>
+
+        <!-- Multi-Player Personality Comparison Hub -->
+        <div id="mp-personality-compare" class="surface hero-result hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+              <div class="kicker kicker-accent">Squad Personality Comparison</div>
+              <h2 id="mp-compare-heading" class="serif" style="margin:4px 0 0; font-size:30px;">How Your Tastes Compare</h2>
+            </div>
+            <span id="mp-compare-pill" class="tag-pill">2 Players</span>
+          </div>
+
+          <!-- Each Player's Archetype Card -->
+          <div id="mp-pers-cards" class="squad-grid"></div>
+
+          <!-- Pairwise Compatibility -->
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="kicker">Pairwise Compatibility</div>
+            <div id="mp-pers-compat-list" class="compat-chips"></div>
+          </div>
+
+          <!-- Trait-by-Trait Comparison Bars -->
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="kicker">Trait Breakdown Across Players</div>
+            <div id="mp-pers-trait-compare" class="squad-grid"></div>
+          </div>
+
+          <!-- Unanimous vs Split Highlights -->
+          <div id="mp-pers-consensus-wrap" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px;"></div>
+
+          <div class="divider-line"></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <span class="kicker">Inspect Individual Report</span>
+            <div id="mp-pers-tabs" class="segmented"></div>
+          </div>
+        </div>
+
+        <!-- Individual Personality Report Card -->
+        <div class="surface hero-result">
+          <div class="hero-result-top">
+            <div>
+              <div id="pers-kicker" class="kicker kicker-accent">40-Round Personality Analysis</div>
+              <h2 id="pers-title" class="hero-result-title serif">The Visionary Rebel</h2>
+              <p id="pers-subtitle" class="hero-result-sub"></p>
+            </div>
+            <div id="pers-emoji" class="hero-emoji-box">🔮</div>
+          </div>
+
+          <p id="pers-narrative" class="hero-result-copy"></p>
+
+          <div id="pers-traits-grid" class="traits-grid"></div>
+
+          <div style="display:flex; flex-direction:column; gap:8px; padding-top:4px;">
+            <div class="kicker">Dominant Vibes &amp; Themes</div>
+            <div id="pers-themes-list" class="pill-list"></div>
+          </div>
+        </div>
+
+        <div class="squad-grid">
+          <div class="surface" style="padding:16px 18px;">
+            <div class="kicker" style="color:var(--yeah); margin-bottom:10px;">Biggest Upset Pick</div>
+            <div id="pers-upset-box"></div>
+          </div>
+          <div class="surface" style="padding:16px 18px;">
+            <div class="kicker kicker-accent" style="margin-bottom:10px;">Highest-Rated Favorite</div>
+            <div id="pers-fav-box"></div>
+          </div>
+        </div>
+
+        <div class="surface" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span id="pers-winners-heading" class="kicker">Winning Choices</span>
+            <button id="btn-toggle-winners" type="button" class="nav-ghost" style="font-size:12px;">Show All</button>
+          </div>
+          <div id="pers-winners-grid" class="winners-grid"></div>
+        </div>
+
+        <div class="action-bar" style="padding-top:6px;">
+          <button id="btn-pers-again" type="button" class="btn btn-primary">Play Fresh Session →</button>
+          <button id="btn-pers-repeat" type="button" class="btn btn-secondary">Repeat Same Choices</button>
+          <button id="btn-pers-copy" type="button" class="btn btn-secondary">Copy Summary</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 6: YEAH · MEH · NAH SESSION SUMMARY
+           ================================================================ -->
+      <section id="view-ymn-results" class="section-shell hidden">
+        <div class="surface hero-result">
+          <div class="hero-result-top">
+            <div>
+              <div class="kicker kicker-accent">Yeah · Meh · Nah Complete</div>
+              <h2 id="ymn-res-title" class="hero-result-title serif">Your Taste Breakdown</h2>
+              <p id="ymn-res-sub" class="hero-result-copy" style="margin-top:6px;"></p>
+            </div>
+            <div class="hero-emoji-box">✨</div>
+          </div>
+          <div id="ymn-res-columns" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;"></div>
+        </div>
+
+        <div class="action-bar">
+          <button id="btn-ymn-play-again" type="button" class="btn btn-primary">New Session →</button>
+          <button id="btn-ymn-repeat-same" type="button" class="btn btn-secondary">Repeat Same Choices</button>
+          <button id="btn-ymn-standings" type="button" class="btn btn-secondary">Live Standings</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 7: LIVE STANDINGS (WITH RESET STANDINGS BUTTON)
+           ================================================================ -->
+      <section id="view-standings" class="section-shell wide hidden">
+        <div class="surface standings-header">
+          <div class="standings-top">
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="kicker" style="color:var(--yeah);">Live Standings</span>
+                <span id="standings-votes-meta" style="font-size:11.5px; color:var(--text-subtle);"></span>
+              </div>
+              <h2 id="standings-title" class="serif" style="margin:4px 0 0; font-size:32px; line-height:1.1;">Movies</h2>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button id="btn-reset-standings" type="button" class="btn btn-danger btn-sm">Reset Live Standings</button>
+              <button id="btn-standings-play" type="button" class="btn btn-primary btn-sm">Play →</button>
+            </div>
+          </div>
+
+          <!-- Category & Subfilter Chips inside Standings -->
+          <div id="standings-cat-bar" class="chip-strip"></div>
+          <div id="standings-sub-bar" class="chip-strip hidden"></div>
+
+          <div class="standings-controls">
+            <div class="search-wrap">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+              <input id="standings-search" type="text" class="input-field" placeholder="Search choices..." />
+              <button id="btn-standings-clear" type="button" class="hidden" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:12px;" aria-label="Clear search">✕</button>
+            </div>
+
+            <div class="segmented">
+              <button type="button" data-sort-by="liveScore" class="seg-btn standings-sort-btn active">Score</button>
+              <button type="button" data-sort-by="winRate" class="seg-btn standings-sort-btn">Win %</button>
+              <button type="button" data-sort-by="crowns" class="seg-btn standings-sort-btn">Crowns</button>
+              <button type="button" data-sort-by="livePoints" class="seg-btn standings-sort-btn">Points</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="standings-leader-card" class="surface champion-bar hidden"></div>
+        <div id="standings-count-label" style="font-size:12px; color:var(--text-subtle); padding:0 4px;"></div>
+        <div id="standings-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+        <div id="standings-more-wrap" class="action-bar hidden">
+          <button id="btn-standings-more" type="button" class="btn btn-secondary btn-sm">Load 50 More</button>
+          <button id="btn-standings-all" type="button" class="btn btn-secondary btn-sm">Show All</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 8: CREATE CUSTOM DECK
+           ================================================================ -->
+      <section id="view-creator" class="section-shell hidden">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <div class="kicker kicker-accent">Custom Deck</div>
+            <h2 class="serif" style="margin:2px 0 0; font-size:32px;">Create Your Own 10</h2>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button id="btn-open-shared" type="button" class="btn btn-secondary btn-sm">Saved / Shared</button>
+            <button id="btn-creator-back" type="button" class="btn btn-secondary btn-sm">← Back</button>
+          </div>
+        </div>
+
+        <div id="creator-share-ready" class="surface hero-result hidden" style="border-color:var(--accent-border);">
+          <div>
+            <div class="kicker kicker-accent">Ready to Share</div>
+            <h3 class="serif" style="margin:4px 0 0; font-size:28px;">Your custom deck is saved</h3>
+          </div>
+          <div class="share-link-box">
+            <input id="creator-share-url" type="text" readonly class="input-field" style="font-family:monospace; font-size:12px;" />
+            <button id="btn-creator-copy" type="button" class="btn btn-accent btn-sm">Copy Link</button>
+          </div>
+          <div class="action-bar" style="justify-content:flex-start;">
+            <button id="btn-creator-play-now" type="button" class="btn btn-primary btn-sm">Play Now →</button>
+            <button id="btn-creator-make-another" type="button" class="btn btn-secondary btn-sm">Create Another</button>
+          </div>
+        </div>
+
+        <div id="creator-form-wrap" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="surface" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px;">
+              <div>
+                <label for="creator-title" class="kicker" style="display:block; margin-bottom:6px;">Deck Title</label>
+                <input id="creator-title" type="text" maxlength="60" class="input-field" placeholder="e.g., Top 10 Sci-Fi Films" />
+              </div>
+              <div>
+                <label for="creator-category" class="kicker" style="display:block; margin-bottom:6px;">Artwork Source</label>
+                <select id="creator-category" class="input-field">
+                  <option value="Movies">Movies</option>
+                  <option value="Anime">Anime</option>
+                  <option value="Actors">Actors &amp; Actresses</option>
+                  <option value="TV Series">TV Series</option>
+                  <option value="Food">Food</option>
+                  <option value="Pokemon">Pokémon</option>
+                  <option value="Custom" selected>Custom / Wikipedia</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="creator-subtitle" class="kicker" style="display:block; margin-bottom:6px;">Subtitle (optional)</label>
+              <input id="creator-subtitle" type="text" maxlength="90" class="input-field" placeholder="Settle the debate once and for all" />
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <button id="btn-toggle-paste" type="button" class="btn btn-secondary btn-sm">Quick Paste 10 Lines</button>
+              <button id="btn-clear-form" type="button" class="nav-ghost" style="font-size:12px;">Clear Form</button>
+            </div>
+
+            <div id="quick-paste-box" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+              <textarea id="quick-paste-input" rows="5" class="input-field" placeholder="One choice per line (optional: Name | Note)..."></textarea>
+              <button id="btn-apply-paste" type="button" class="btn btn-accent btn-sm">Fill Slots</button>
+            </div>
+          </div>
+
+          <div id="creator-slots" class="creator-slots-grid"></div>
+
+          <button id="btn-save-deck" type="button" class="btn btn-primary btn-lg" style="width:100%;">Save &amp; Get Share Link →</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 9: KEEP 1, CUT 3 (FULL-BLEED 2×2 CINEMA QUAD SPLIT)
+           ================================================================ -->
+      <section id="view-quad" class="quad-view hidden">
+        <div class="arena-meta">
+          <div class="arena-meta-row">
+            <span id="quad-counter" class="arena-counter tabular">Round <strong>1</strong> / 10</span>
+            <span id="quad-kicker" class="arena-turn-pill">Keep 1 · Cut 3</span>
+          </div>
+          <div id="quad-vote-chips" class="arena-vote-chips hidden"></div>
+          <div class="progress-track">
+            <div id="quad-progress-fill" class="progress-fill" style="width: 10%;"></div>
+          </div>
+        </div>
+        <div id="quad-grid" class="quad-grid"></div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 10: BLIND RANK (TOP 5 / TOP 10 MYSTERY SLOT RANKING)
+           ================================================================ -->
+      <section id="view-blind" class="blind-view hidden">
+        <div class="blind-stage">
+          <div id="blind-hero-wrap" class="blind-hero-wrap">
+            <div class="blind-hero-meta">
+              <span id="blind-counter" class="arena-counter tabular">Pick <strong>1</strong> / 5</span>
+              <span class="arena-turn-pill">Lock a rank · No swaps</span>
+            </div>
+            <div id="blind-hero-card" class="blind-hero-card"></div>
+          </div>
+          <div class="blind-slots-panel">
+            <div class="blind-slots-head">
+              <span class="kicker">Tap an open slot to place</span>
+              <span id="blind-sub-label" style="font-size:11.5px; color:var(--text-muted);">Blind Rank</span>
+            </div>
+            <div id="blind-slots-grid" class="blind-slots-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 11: MOVIE-NIGHT VETO (GROUP ELIMINATION DECIDER)
+           ================================================================ -->
+      <section id="view-veto" class="section-shell hidden">
+        <div class="surface veto-header">
+          <div class="veto-header-top">
+            <div>
+              <div class="kicker kicker-accent">Movie-Night Veto</div>
+              <h2 id="veto-headline" class="serif" style="margin:2px 0 0; font-size:clamp(24px,4vw,32px);">Eliminate until 1 survives</h2>
+            </div>
+            <span id="veto-remaining-pill" class="tag-pill tabular">12 left</span>
+          </div>
+          <div id="veto-player-bar" class="veto-player-bar"></div>
+        </div>
+        <div id="veto-grid" class="veto-grid"></div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 12: UNIFIED MODE RESULTS
+           (Knockout Bracket, Blind Rank, Keep 1 Cut 3, Veto, Blitz, Know Your Friend)
+           ================================================================ -->
+      <section id="view-mode-results" class="section-shell hidden">
+        <div id="mode-results-content" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: GAME SETUP SHEET (CATEGORIES, SUBFILTERS, MODES & OPTIONS)
+       ==================================================================== -->
+  <div id="modal-setup" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="setup-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="setup-modal-title">Game Setup</h2>
+          <p>Choose your topic, game mode, and session rules</p>
+        </div>
+        <button id="btn-close-setup" type="button" class="icon-btn" aria-label="Close setup">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 1. Category & Subfilter -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="kicker">Topic</div>
+          <div id="setup-cat-grid" class="chip-strip"></div>
+          <div id="setup-sub-wrap" class="hidden" style="display:flex; flex-direction:column; gap:8px; padding-top:4px;">
+            <div class="kicker" style="font-size:9.5px;">Filter</div>
+            <div id="setup-sub-grid" class="chip-strip"></div>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <!-- 2. Game Mode -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="kicker">Game Mode</div>
+          <div id="setup-mode-grid" class="mode-grid"></div>
+        </div>
+
+        <!-- 3. Contextual Mode Options (10/20/30/40, Repeat, Solo/Pass&Play/Send Link, Names) -->
+        <div id="setup-config-box" class="config-box hidden"></div>
+      </div>
+
+      <div class="modal-foot">
+        <span id="setup-pool-summary" style="font-size:12px; color:var(--text-muted);">1,000 choices available</span>
+        <button id="btn-setup-start" type="button" class="btn btn-primary">Start Playing →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: SETTINGS
+       ==================================================================== -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-panel compact">
+      <div class="modal-head">
+        <div>
+          <h2 id="settings-modal-title">Settings</h2>
+          <p>Themes, player names, layout &amp; local data</p>
+        </div>
+        <button id="btn-close-settings" type="button" class="icon-btn" aria-label="Close settings">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="kicker">Edit Player Names (Multiplayer)</div>
+          <div id="settings-player-names" class="player-names-grid"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="kicker">Theme</div>
+          <div id="settings-theme-list" class="theme-list settings-grid"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="kicker">Card Layout</div>
+          <div class="layout-opts-grid">
+            <button type="button" data-layout-opt="auto" class="layout-opt">
+              <span style="font-size:16px;">Auto</span>
+              <span style="font-size:11px; color:var(--text-muted);">Adaptive</span>
+            </button>
+            <button type="button" data-layout-opt="vertical" class="layout-opt">
+              <span style="font-size:16px;">Stacked</span>
+              <span style="font-size:11px; color:var(--text-muted);">Top &amp; Bottom</span>
+            </button>
+            <button type="button" data-layout-opt="horizontal" class="layout-opt">
+              <span style="font-size:16px;">Paired</span>
+              <span style="font-size:11px; color:var(--text-muted);">Side by Side</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="config-box">
+          <div class="config-row">
+            <div>
+              <div class="config-label">Sound Effects</div>
+              <div class="config-hint">Subtle tactile audio feedback</div>
+            </div>
+            <button id="btn-setting-sound" type="button" class="toggle-switch on" aria-label="Toggle sound effects"></button>
+          </div>
+          <div class="divider-line"></div>
+          <div class="config-row">
+            <div>
+              <div class="config-label">Blind Artwork Mode</div>
+              <div class="config-hint">Hide titles and judge purely by visuals</div>
+            </div>
+            <button id="btn-setting-names" type="button" class="toggle-switch" aria-label="Toggle blind artwork mode"></button>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <button id="btn-settings-shared" type="button" class="btn btn-secondary btn-sm">Open Shared Link / Decks</button>
+          <button id="btn-reset-all-local" type="button" class="btn btn-danger btn-sm">Reset All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: SHARED & SAVED DECKS
+       ==================================================================== -->
+  <div id="modal-shared" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shared-modal-title">
+    <div class="modal-panel compact">
+      <div class="modal-head">
+        <div>
+          <h2 id="shared-modal-title">Shared Links &amp; Saved Decks</h2>
+          <p>Paste a Picky Chooser challenge link or custom deck URL</p>
+        </div>
+        <button id="btn-close-shared" type="button" class="icon-btn" aria-label="Close shared modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="share-link-box">
+          <input id="input-load-share" type="text" class="input-field" placeholder="Paste shared link..." />
+          <button id="btn-load-share" type="button" class="btn btn-accent btn-sm">Open</button>
+        </div>
+        <div id="custom-decks-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme Switcher Popover -->
+  <div id="theme-popover" class="theme-popover hidden" role="menu" aria-label="Select theme">
+    <div id="theme-popover-list" class="theme-list"></div>
+  </div>
+
+  <!-- Emoji Picker Popover -->
+  <div id="emoji-popover" class="emoji-popover hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <span class="kicker">Pick Icon</span>
+      <button id="btn-close-emoji" type="button" style="color:var(--text-muted); font-size:12px;">✕</button>
+    </div>
+    <div id="emoji-grid" class="emoji-grid"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
