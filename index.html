@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AllAboutCine — Movies, TV Series, Actors, Directors &amp; Anime Games</title>
+  <title>AllAboutCine — CineSpotle, CinePalette, PickOff &amp; GuessASAP</title>
   <meta
     name="description"
-    content="Seven curated games all about movies, TV series, actors, directors, and anime: CineSpotle, CinePalette, PickOff, GuessASAP, CineTimeline, Director's Cut, and CineConnections."
+    content="One unified cinema games site linking directly to CineSpotle, CinePalette, PickOff, and GuessASAP with a smooth top-left sidebar."
   />
   <meta name="theme-color" content="#0a0b0e" />
   <link
@@ -24,7 +24,7 @@
 </head>
 <body>
   <div class="shell">
-    <h1 class="sr-only">AllAboutCine — Unified Cinema and Pop-Culture Games</h1>
+    <h1 class="sr-only">AllAboutCine — Switch Between CineSpotle, CinePalette, PickOff, and GuessASAP</h1>
 
     <!-- Slim Top Navigation Bar -->
     <header class="topbar" role="banner">
@@ -49,7 +49,7 @@
           id="brand-menu-btn"
           type="button"
           class="brand-trigger"
-          aria-label="AllAboutCine games menu"
+          aria-label="Open AllAboutCine menu"
         >
           <span class="brand-all">AllAbout</span><span class="brand-cine">Cine</span>
         </button>
@@ -60,8 +60,8 @@
           id="active-game-chip"
           type="button"
           class="active-game-chip"
-          aria-label="Current game — click to switch games"
-          title="Click to switch games"
+          aria-label="Current game — click to switch"
+          title="Switch game"
         >
           <span class="chip-dot" aria-hidden="true"></span>
           <span id="active-game-label" class="chip-label">CineSpotle</span>
@@ -72,35 +72,26 @@
       </div>
 
       <div class="topbar-right">
-        <div class="cycle-group" role="group" aria-label="Cycle games">
-          <button
-            id="prev-game-btn"
-            type="button"
-            class="icon-action"
-            aria-label="Previous game"
-            title="Previous game"
-          >
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12.5 5L7.5 10l5 5" />
-            </svg>
-          </button>
-          <button
-            id="next-game-btn"
-            type="button"
-            class="icon-action"
-            aria-label="Next game"
-            title="Next game"
-          >
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7.5 5l5 5-5 5" />
-            </svg>
-          </button>
-        </div>
+        <a
+          id="open-external-link"
+          href="https://belikemustafa.github.io/CineMovies-v2/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-action"
+          aria-label="Open current game in new tab"
+          title="Open original site in new tab"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 4h5v5" />
+            <path d="M16 4l-7 7" />
+            <path d="M15 11v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4" />
+          </svg>
+        </a>
 
         <button
           id="reload-game-btn"
           type="button"
-          class="icon-action icon-action-bordered"
+          class="icon-action"
           aria-label="Reload current game"
           title="Reload current game"
         >
@@ -112,7 +103,7 @@
       </div>
     </header>
 
-    <!-- Blurred Scrim Backdrop -->
+    <!-- Blurred Backdrop -->
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
     <!-- Slide-Out Left Sidebar -->
@@ -129,7 +120,7 @@
           <div class="sidebar-title">
             <span class="brand-all">AllAbout</span><span class="brand-cine">Cine</span>
           </div>
-          <span class="sidebar-subtitle">7 Games · Movies, TV &amp; Anime</span>
+          <span class="sidebar-subtitle">4 Connected Repos</span>
         </div>
 
         <button
@@ -145,11 +136,9 @@
         </button>
       </div>
 
-      <nav class="sidebar-body" aria-label="Available games">
-        <div class="sidebar-section-label">Movies · TV · Actors · Directors · Anime</div>
-        <ul id="game-nav-list" class="game-nav-list">
-          <!-- Rendered dynamically from app.js -->
-        </ul>
+      <nav class="sidebar-body" aria-label="Game repositories">
+        <div class="sidebar-section-label">Switch Game</div>
+        <ul id="game-nav-list" class="game-nav-list"></ul>
       </nav>
 
       <div class="sidebar-footer">
@@ -158,11 +147,11 @@
             <path d="M16.25 10a6.25 6.25 0 1 1-1.6-4.18" />
             <path d="M16.25 3.75v3h-3" />
           </svg>
-          <span>Restart Active Game</span>
+          <span>Reload Active Game</span>
         </button>
 
         <div class="sidebar-hints" aria-hidden="true">
-          <span>Switch <kbd>Alt</kbd>+<kbd>1–7</kbd></span>
+          <span>Switch <kbd>Alt</kbd>+<kbd>1–4</kbd></span>
           <span>Menu <kbd>Alt</kbd>+<kbd>M</kbd></span>
         </div>
       </div>
@@ -173,7 +162,7 @@
       <div id="stage-loader" class="stage-loader is-visible" aria-hidden="true">
         <div class="loader-ring"></div>
         <div id="loader-title" class="loader-title">Loading CineSpotle</div>
-        <div id="loader-sub" class="loader-sub">Preparing stage…</div>
+        <div id="loader-sub" class="loader-sub">Connecting to belikemustafa/CineMovies-v2…</div>
       </div>
     </main>
   </div>

@@ -1,21 +1,20 @@
 # AllAboutCine
 
-A unified cinema and screen-culture games hub dedicated exclusively to **Movies, TV Series, Actors, Directors, and Anime** — all behind a smooth top-left slide-out menu.
+A lightweight unified shell with a smooth top-left sidebar that links directly to the four original live repositories — landing on **CineSpotle** by default:
 
-## 7 Curated Games
+1. **CineSpotle** (Landing page) — https://belikemustafa.github.io/CineMovies-v2/ (`belikemustafa/CineMovies-v2`)
+2. **CinePalette** — https://belikemustafa.github.io/cinepalette/ (`belikemustafa/cinepalette`)
+3. **PickOff** — https://belikemustafa.github.io/Choice-game/ (`belikemustafa/Choice-game`)
+4. **GuessASAP** — https://belikemustafa.github.io/guessasap/ (`belikemustafa/guessasap`)
 
-1. **CineSpotle** (`games/cinespotle/`) — Daily & endless mystery guessing for movies, TV series, and anime.
-2. **CinePalette** (`games/cinepalette/`) — Identify iconic films from color palettes and 3 stills.
-3. **PickOff** (`games/pickoff/`) — Instinctual choice battles & personality modes across **Movies, TV Series, Actors, Directors, and Anime** (2,100+ curated entries).
-4. **GuessASAP** (`games/guessasap/`) — 50-second, 10-clue speed guessing game focused strictly on **Actors, Directors, Indian Cinema, Kannada Cinema, and TV & Anime Creators**.
-5. **CineTimeline** (`games/cinetimeline/`) *(New)* — Place 1,400+ movies, TV series, and anime in exact chronological order in Endless (3 lives) or Daily 10 mode.
-6. **Director's Cut** (`games/directorscut/`) *(New)* — Celebrate 52 Hollywood, global, Indian, Kannada, TV, and anime auteurs across **Filmography Clues**, **Spot the Impostor**, and **60s Auteur Blitz**.
-7. **CineConnections** (`games/cineconnections/`) *(New)* — 4×4 grouping puzzle across 12 handcrafted cinephile boards with hints, one-away feedback, and shareable grids.
+Because each tab loads the original repo directly, any updates pushed to those repositories appear automatically.
 
-## Running Locally
+## Deploying to Cloudflare Pages
 
-```bash
-python3 -m http.server 8080
-```
-
-Then open `http://localhost:8080` in your browser.
+1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Select **`belikemustafa/Allaboutcine`** (`main` branch).
+3. Use:
+   - **Framework preset**: `None`
+   - **Build command**: *(leave blank)*
+   - **Build output directory**: `.`
+4. Click **Save and Deploy**.
