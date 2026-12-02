@@ -55,11 +55,63 @@
       url: 'https://belikemustafa.github.io/guessasap/',
       description: '50-second, 10-clue progressive guessing game.',
       shortcut: '4',
+      section: 'repos',
       icon: `
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="13" r="7.5" />
           <path d="M12 9.5V13l2.5 1.75" />
           <path d="M9.5 3h5M12 3v2.5" />
+        </svg>
+      `,
+    },
+    {
+      id: 'cinetimeline',
+      name: 'CineTimeline',
+      repo: 'AllAboutCine Original · 1,400+ Titles',
+      url: './games/cinetimeline/index.html',
+      description: 'Order movies, TV series & anime by release year on a live reel.',
+      shortcut: '5',
+      section: 'originals',
+      isNew: true,
+      icon: `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="12" rx="2" />
+          <path d="M7.5 6v12M16.5 6v12M3 10h4.5M16.5 10H21M3 14h4.5M16.5 14H21" />
+        </svg>
+      `,
+    },
+    {
+      id: 'directorscut',
+      name: "Director's Cut",
+      repo: 'AllAboutCine Original · 52 Auteurs',
+      url: './games/directorscut/index.html',
+      description: 'Poster clues, Spot the Impostor & 60s Blitz with director portraits.',
+      shortcut: '6',
+      section: 'originals',
+      isNew: true,
+      icon: `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9Z" />
+          <path d="M4 9l2.5-5h11L20 9" />
+          <path d="M9.5 4L8 9M14.5 4L13 9" />
+        </svg>
+      `,
+    },
+    {
+      id: 'cineconnections',
+      name: 'CineConnections',
+      repo: 'AllAboutCine Original · 12 Boards',
+      url: './games/cineconnections/index.html',
+      description: '4×4 cinema grouping puzzle across movies, TV, actors & anime.',
+      shortcut: '7',
+      section: 'originals',
+      isNew: true,
+      icon: `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+          <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+          <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+          <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
         </svg>
       `,
     },
@@ -104,7 +156,18 @@
 
   function renderSidebarItems() {
     const fragment = document.createDocumentFragment();
+    let insertedDivider = false;
+
     GAMES.forEach((game, index) => {
+      if (game.section === 'originals' && !insertedDivider) {
+        insertedDivider = true;
+        const divider = document.createElement('li');
+        divider.className = 'sidebar-divider-label';
+        divider.setAttribute('aria-hidden', 'true');
+        divider.textContent = 'AllAboutCine Originals';
+        fragment.appendChild(divider);
+      }
+
       const li = document.createElement('li');
       li.className = 'game-nav-item';
       li.style.setProperty('--index', String(index));
@@ -121,6 +184,7 @@
             <span class="game-name">${game.name}</span>
             <span class="game-status">
               <span class="game-warm-dot" title="Loaded"></span>
+              ${game.isNew ? '<span class="game-new-tag">New</span>' : ''}
               <span class="game-state-tag">Active</span>
               <span class="game-kbd">${game.shortcut}</span>
             </span>
